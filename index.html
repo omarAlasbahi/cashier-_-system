@@ -12,11 +12,17 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
 .prod{background:white;border-radius:12px;padding:12px;text-align:center;cursor:pointer;position:relative}
 .prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
+.prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:3px 6px;border-radius:6px;display:inline-block;margin-top:5px;direction:ltr}
 .prod .tools{position:absolute;top:5px;left:5px;display:flex;gap:4px}
 .prod .tools button{border:none;border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer}
 .editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
 .bill{background:white;width:360px;max-width:100%;border-radius:12px;padding:15px;height:fit-content}
 .bill h2{margin:0 0 10px;text-align:center}
+.scanbox{background:#fef3c7;border:3px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px;text-align:center}
+.scanbox label{font-weight:bold;font-size:16px}
+.scanbox input{width:100%;padding:14px;margin-top:7px;border:2px solid #f59e0b;border-radius:8px;font-size:20px;text-align:center;direction:ltr;background:#fffbeb}
+.scanbox small{color:#92400e;font-size:12px}
+.scanok{background:#dcfce7 !important;border-color:#16a34a !important}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
 .row button{background:#fee2e2;border:none;padding:4px 8px;border-radius:5px}
 .total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin:15px 0}
@@ -57,6 +63,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <b>➕ إضافة منتج جديد</b>
 <input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
 <input id="newPrice" type="number" placeholder="السعر بالريال السعودي مثلاً: 5">
+<input id="newBarcode" placeholder="امسح الباركود هنا بالجهاز" inputmode="numeric">
 <button onclick="addNewProduct()">إضافة المنتج</button>
 </div>
 <div class="sales">
@@ -70,7 +77,12 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 </div>
 <div class="bill">
 <h2>🧾 الفاتورة</h2>
-<div id="items"><p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p></div>
+<div class="scanbox" id="scanBox">
+<label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
+<input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
+<small>خلي المؤشر هنا دائماً، وامسح أي منتج</small>
+</div>
+<div id="items"><p style="text-align:center;color:#999">امسح الباركود بالجهاز أو اضغط على المنتج</p></div>
 <div class="total"><span>الإجمالي:</span><span id="total">0 ر.س</span></div>
 <div class="paybox">
 <label>💵 كم عطاك الزبون؟ (ر.س)</label>
@@ -86,6 +98,8 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <input id="editName" placeholder="اسم المنتج">
 <label>السعر بالريال السعودي (ر.س):</label>
 <input id="editPrice" type="number" placeholder="مثلاً: 5">
+<label>رقم الباركود (امسحه بالجهاز هنا):</label>
+<input id="editBarcode" placeholder="امسح بالجهاز" inputmode="numeric">
 <button class="savebtn" onclick="saveEdit()">💾 حفظ التعديل</button>
 <button class="closebtn" onclick="closeEdit()">إلغاء</button>
 </div></div>
@@ -98,16 +112,16 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 </div></div>
 <script>
 let defaultProducts=[
-{name:'عصير',price:5,emo:'🧃'},
-{name:'ماء',price:2,emo:'💧'},
-{name:'شاهي',price:3,emo:'☕'},
-{name:'قهوة',price:6,emo:'☕'},
-{name:'بيبسي',price:5,emo:'🥤'},
-{name:'شيبس',price:4,emo:'🍟'},
-{name:'شوكولاته',price:7,emo:'🍫'},
-{name:'سندويتش',price:10,emo:'🥪'},
+{name:'عصير',price:5,emo:'🧃',barcode:'1001'},
+{name:'ماء',price:2,emo:'💧',barcode:'1002'},
+{name:'شاهي',price:3,emo:'☕',barcode:'1003'},
+{name:'قهوة',price:6,emo:'☕',barcode:'1004'},
+{name:'بيبسي',price:5,emo:'🥤',barcode:'1005'},
+{name:'شيبس',price:4,emo:'🍟',barcode:'1006'},
+{name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
+{name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
 ];
-let KEY='products_omar_v4';
+let KEY='products_omar_v6';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
@@ -117,13 +131,34 @@ function saveProducts(){ localStorage.setItem(KEY, JSON.stringify(products)); }
 let cart={}; let total=0; let editIndex=-1;
 let sales=[];
 try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
+function beep(){ try{ let a=new (window.AudioContext||window.webkitAudioContext)(); let o=a.createOscillator(); o.frequency.value=880; o.connect(a.destination); o.start(); setTimeout(()=>o.stop(),120); }catch(e){} }
 function renderProducts(){
 let h='';
 products.forEach((p,i)=>{
-h+='<div class="prod" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ر.س</span></div>';
+h+='<div class="prod" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ر.س</span><br><span class="barcode">📷 '+(p.barcode||'')+'</span></div>';
 });
 document.getElementById('products').innerHTML=h;
 }
+function scanBarcode(){
+let el=document.getElementById('barcodeInput');
+let code=el.value.trim();
+if(!code) return;
+let idx=products.findIndex(p=> String(p.barcode||'').trim()===String(code).trim() );
+if(idx>=0){ add(idx); beep(); let box=document.getElementById('scanBox'); box.classList.add('scanok'); setTimeout(()=>box.classList.remove('scanok'),300); el.value=''; }
+else { alert('⚠️ الباركود '+code+' مو موجود!\n\nاضغط ✏️ على المنتج وعدّل باركوده، أو أضفه كمنتج جديد.\nامسح الباركود من العلبة وحطه في خانة الباركود.'); el.value=''; }
+setTimeout(()=>el.focus(),50);
+}
+let scanTimer=null;
+document.addEventListener('DOMContentLoaded', ()=>{
+let el=document.getElementById('barcodeInput');
+el.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); scanBarcode(); } });
+el.addEventListener('input', ()=>{
+clearTimeout(scanTimer);
+scanTimer=setTimeout(()=>{ if(el.value.trim().length>=4) scanBarcode(); },400);
+});
+el.addEventListener('blur', ()=>{ setTimeout(()=>{ if(!document.querySelector('.modal.show')) el.focus(); },300); });
+el.focus();
+});
 function add(i){ let p=products[i]; cart[p.name]=(cart[p.name]||0)+1; render(); }
 function render(){
 let html=''; total=0;
@@ -132,35 +167,39 @@ let q=cart[n]; let p=products.find(x=>x.name==n); if(!p) continue;
 let sum=q*p.price; total+=sum;
 html+='<div class="row"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س <button onclick="del(\''+n+'\')">x</button></span></div>';
 }
-document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p>';
+document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">امسح الباركود بالجهاز أو اضغط على المنتج</p>';
 document.getElementById('total').innerText=total+' ر.س'; calcChange();
 }
 function del(n){delete cart[n]; render();}
 function addNewProduct(){
 let n=document.getElementById('newName').value.trim();
 let pr=parseFloat(document.getElementById('newPrice').value);
+let bc=document.getElementById('newBarcode').value.trim() || String(Date.now()).slice(-6);
 if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
-products.push({name:n,price:pr,emo:'🛍️'}); saveProducts(); renderProducts();
-document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('تم تسجيل '+n+' ✅');
+products.push({name:n,price:pr,emo:'🛍️',barcode:bc}); saveProducts(); renderProducts();
+document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newBarcode').value=''; alert('تم تسجيل '+n+' ✅ باركوده: '+bc);
 }
 function editProduct(i){
 editIndex=i;
 let p=products[i];
 document.getElementById('editName').value=p.name;
 document.getElementById('editPrice').value=p.price;
+document.getElementById('editBarcode').value=p.barcode||'';
 document.getElementById('editModal').classList.add('show');
+setTimeout(()=>document.getElementById('editBarcode').focus(),200);
 }
-function closeEdit(){ document.getElementById('editModal').classList.remove('show'); }
+function closeEdit(){ document.getElementById('editModal').classList.remove('show'); setTimeout(()=>document.getElementById('barcodeInput').focus(),200); }
 function saveEdit(){
 if(editIndex<0) return;
 let newName=document.getElementById('editName').value.trim();
 let newPrice=parseFloat(document.getElementById('editPrice').value);
+let newBarcode=document.getElementById('editBarcode').value.trim();
 if(!newName){alert('اكتب اسم المنتج');return;}
 if(!newPrice && newPrice!==0){alert('اكتب السعر بالريال السعودي');return;}
 let oldEmo=products[editIndex].emo;
-products[editIndex]={name:newName, price:newPrice, emo:oldEmo};
+products[editIndex]={name:newName, price:newPrice, emo:oldEmo, barcode:newBarcode};
 saveProducts(); renderProducts(); render(); closeEdit();
-alert('تم تعديل المنتج ✅\n'+newName+' صار سعره '+newPrice+' ر.س');
+alert('تم تعديل المنتج ✅\n'+newName+' - '+newPrice+' ر.س - باركود: '+newBarcode);
 }
 function deleteProduct(i){
 let p=products[i]; if(!confirm('متأكد تبغى تحذف '+p.name+' ؟')) return;
@@ -181,7 +220,7 @@ let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+
 document.getElementById('history').innerHTML=h;
 }
 function sell(){
-if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
+if(total==0){alert('الفاتورة فاضية! امسح منتج أولاً');return;}
 let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
 let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
 let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
@@ -189,6 +228,7 @@ sales.push({total:total,time:time,items:itemsText});
 localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
 alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
 window.print(); cart={}; document.getElementById('paid').value=''; render();
+setTimeout(()=>document.getElementById('barcodeInput').focus(),300);
 }
 function resetDay(){
 if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
