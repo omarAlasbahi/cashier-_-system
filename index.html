@@ -10,9 +10,12 @@ header{background:#111827;color:white;padding:15px;text-align:center}
 header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .main{display:flex;gap:15px;padding:15px;flex-wrap:wrap;justify-content:center}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
-.prod{background:white;border-radius:12px;padding:15px;text-align:center;cursor:pointer}
+.prod{background:white;border-radius:12px;padding:12px;text-align:center;cursor:pointer;position:relative}
 .prod:active{border:2px solid #25D366}
 .prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
+.prod .tools{position:absolute;top:5px;left:5px;display:flex;gap:4px}
+.prod .tools button{border:none;border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer}
+.editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
 .bill{background:white;width:360px;max-width:100%;border-radius:12px;padding:15px;height:fit-content}
 .bill h2{margin:0 0 10px;text-align:center}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
@@ -33,6 +36,14 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .sales .history{max-height:120px;overflow:auto;font-size:13px;background:white;padding:8px;border-radius:8px}
 .sales .history div{padding:4px 0;border-bottom:1px solid #eee}
 .resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:8px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold}
+.reportbtn{background:#111827;color:white;border:none;padding:11px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold;font-size:15px}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:99;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modalbox{background:white;border-radius:15px;padding:18px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
+.modalbox pre{white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:10px;font-family:Arial;font-size:14px;line-height:1.7}
+.wabtn{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px}
+.copybtn{background:#e5e7eb;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px}
+.closebtn{background:#111827;color:white;border:none;padding:10px;width:100%;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -51,6 +62,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <div class="stat"><span>عدد الفواتير:</span><span id="count">0</span></div>
 <div class="stat"><span>إجمالي اليوم:</span><span id="dayTotal">0 ريال</span></div>
 <div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
+<button class="reportbtn" onclick="showReport()">📋 تقرير آخر اليوم</button>
 <button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم (يوم جديد)</button>
 </div>
 </div>
@@ -66,6 +78,15 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
 </div>
 </div>
+
+<div class="modal" id="modal"><div class="modalbox">
+<h3 style="text-align:center;margin:0">📋 تقرير آخر اليوم</h3>
+<pre id="reportText"></pre>
+<button class="wabtn" onclick="sendWhatsApp()">💬 إرسال واتساب</button>
+<button class="copybtn" onclick="copyReport()">📄 نسخ التقرير</button>
+<button class="closebtn" onclick="closeReport()">إغلاق</button>
+</div></div>
+
 <script>
 let products=[
 {name:'عصير',price:500,emo:'🧃'},
@@ -81,77 +102,12 @@ let cart={}; let total=0;
 let sales = JSON.parse(localStorage.getItem('sales_omar') || '[]');
 let savedProducts = JSON.parse(localStorage.getItem('products_omar') || 'null');
 if(savedProducts) products = savedProducts;
-
+function saveProducts(){ localStorage.setItem('products_omar', JSON.stringify(products)); }
 function renderProducts(){
 let h='';
 products.forEach((p,i)=>{
-h+=`<div class="prod" onclick="add(${i})"><div class="emo">${p.emo}</div><b>${p.name}</b><span>${p.price} ريال</span></div>`;
+h+=`<div class="prod" onclick="add(${i})"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct(${i})">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct(${i})">❌</button></div><div class="emo">${p.emo}</div><b>${p.name}</b><span>${p.price} ريال</span></div>`;
 });
 document.getElementById('products').innerHTML=h;
 }
-function add(i){
-let p=products[i];
-cart[p.name]=(cart[p.name]||0)+1; render();
-}
-function render(){
-let html=''; total=0;
-for(let n in cart){
-let q=cart[n];
-let p=products.find(x=>x.name==n);
-let sum=q*p.price; total+=sum;
-html+=`<div class="row"><span>${n} × ${q}</span><span>${sum} <button onclick="del('${n}')">x</button></span></div>`;
-}
-document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p>';
-document.getElementById('total').innerText=total+' ريال';
-calcChange();
-}
-function del(n){delete cart[n]; render();}
-function addNewProduct(){
-let n=document.getElementById('newName').value.trim();
-let pr=parseInt(document.getElementById('newPrice').value);
-if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
-products.push({name:n,price:pr,emo:'🛍️'});
-localStorage.setItem('products_omar', JSON.stringify(products));
-renderProducts();
-document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
-alert('تم إضافة '+n+' ✅ وبيظل محفوظ');
-}
-function calcChange(){
-let paid=parseInt(document.getElementById('paid').value)||0;
-let ch=paid-total;
-if(paid==0){document.getElementById('change').innerText='الباقي: 0 ريال';return;}
-if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch)+' ريال';}
-else{document.getElementById('change').innerText='الباقي للزبون: '+ch+' ريال';}
-}
-function renderSales(){
-let sum=0; sales.forEach(s=>sum+=s.total);
-document.getElementById('count').innerText=sales.length;
-document.getElementById('dayTotal').innerText=sum+' ريال';
-if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
-let h='';
-sales.slice().reverse().forEach((s,i)=>{
-h+=`<div>🧾 فاتورة ${sales.length-i} - ${s.total} ريال - ${s.time}</div>`;
-});
-document.getElementById('history').innerHTML=h;
-}
-function sell(){
-if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
-let paid=parseInt(document.getElementById('paid').value)||0;
-let ch=paid-total;
-let now=new Date();
-let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
-sales.push({total:total,time:time});
-localStorage.setItem('sales_omar', JSON.stringify(sales));
-renderSales();
-alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ريال\nالمدفوع: '+paid+' ريال\nالباقي: '+(ch>0?ch:0)+' ريال\n\nتم حفظ الفاتورة في مبيعات اليوم 💾');
-window.print(); cart={}; document.getElementById('paid').value=''; render();
-}
-function resetDay(){
-if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
-sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales));
-renderSales(); alert('تم تصفير اليوم ✅ يوم جديد موفق');
-}
-renderProducts(); render(); renderSales();
-</script>
-</body>
-</html>
+function add(i){ let p=products[i]; cart[p.name
