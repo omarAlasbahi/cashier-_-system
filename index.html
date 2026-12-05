@@ -2,44 +2,69 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>نظام الكاشير - عمر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كاشير عمر</title>
 <style>
-body{font-family:Arial;text-align:center;background:#f2f2f2}
-.box{background:white;padding:20px;margin:30px auto;width:320px;border-radius:15px}
-button{background:#25D366;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:16px}
+*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f0f2f5}
+header{background:#111827;color:white;padding:15px;text-align:center}
+header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
+.main{display:flex;gap:15px;padding:15px;flex-wrap:wrap;justify-content:center}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
+.prod{background:white;border-radius:12px;padding:15px;text-align:center;cursor:pointer;border:2px solid transparent}
+.prod:active{border-color:#25D366}
+.prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
+.bill{background:white;width:360px;max-width:100%;border-radius:12px;padding:15px;height:fit-content}
+.bill h2{margin:0 0 10px;text-align:center}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
+.row button{background:#fee2e2;border:none;padding:4px 8px;border-radius:5px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin:15px 0}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:8px}
+.sell{background:#25D366;color:white} .clear{background:#e5e7eb}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>نظام الكاشير</h2>
-<p>المنتج: عصير</p>
-<p>السعر: 500 ريال</p>
-<button onclick="alert('تم البيع بنجاح ✅')">بيع</button>
-<p>صاحب المشروع: عمر الأصبحي</p>
+<header><h1>🛒 كاشير عمر الأصبحي</h1><p>نظام مبيعات - تريم / حضرموت</p></header>
+<div class="main">
+<div class="products">
+<div class="prod" onclick="add('عصير',500)"><div class="emo">🧃</div><b>عصير</b><span>500 ريال</span></div>
+<div class="prod" onclick="add('ماء',200)"><div class="emo">💧</div><b>ماء</b><span>200 ريال</span></div>
+<div class="prod" onclick="add('شاهي',300)"><div class="emo">☕</div><b>شاهي</b><span>300 ريال</span></div>
+<div class="prod" onclick="add('قهوة',600)"><div class="emo">☕</div><b>قهوة</b><span>600 ريال</span></div>
+<div class="prod" onclick="add('بيبسي',500)"><div class="emo">🥤</div><b>بيبسي</b><span>500 ريال</span></div>
+<div class="prod" onclick="add('شيبس',400)"><div class="emo">🍟</div><b>شيبس</b><span>400 ريال</span></div>
+<div class="prod" onclick="add('شوكولاته',700)"><div class="emo">🍫</div><b>شوكولاته</b><span>700 ريال</span></div>
+<div class="prod" onclick="add('سندويتش',1000)"><div class="emo">🥪</div><b>سندويتش</b><span>1000 ريال</span></div>
 </div>
-</body>
-</html>
-
-
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<title>نظام الكاشير - عمر</title>
-<style>
-body{font-family:Arial;text-align:center;background:#f2f2f2}
-.box{background:white;padding:20px;margin:30px auto;width:320px;border-radius:15px}
-button{background:#25D366;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:16px}
-</style>
-</head>
-<body>
-<div class="box">
-<h2>نظام الكاشير</h2>
-<p>المنتج: عصير</p>
-<p>السعر: 500 ريال</p>
-<button onclick="alert('تم البيع بنجاح ✅')">بيع</button>
-<p>صاحب المشروع: عمر الأصبحي</p>
+<div class="bill">
+<h2>🧾 الفاتورة</h2>
+<div id="items"><p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p></div>
+<div class="total"><span>الإجمالي:</span><span id="total">0 ريال</span></div>
+<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
+<button class="btn clear" onclick="clearAll()">🗑️ مسح الفاتورة</button>
 </div>
+</div>
+<script>
+let cart={}; let total=0;
+function add(name,price){
+cart[name]=(cart[name]||0)+1; render();
+}
+function render(){
+let html=''; total=0;
+let prices={'عصير':500,'ماء':200,'شاهي':300,'قهوة':600,'بيبسي':500,'شيبس':400,'شوكولاته':700,'سندويتش':1000};
+for(let n in cart){
+let q=cart[n]; let p=prices[n]; let sum=q*p; total+=sum;
+html+=`<div class="row"><span>${n} × ${q}</span><span>${sum} <button onclick="del('${n}')">x</button></span></div>`;
+}
+document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p>';
+document.getElementById('total').innerText=total+' ريال';
+}
+function del(n){delete cart[n]; render();}
+function clearAll(){cart={}; render();}
+function sell(){
+if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
+alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ريال\nشكراً لزيارتك - كاشير عمر');
+window.print(); clearAll();
+}
+</script>
 </body>
 </html>
