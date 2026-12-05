@@ -36,6 +36,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .sales .history div{padding:4px 0;border-bottom:1px solid #eee}
 .resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:8px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold}
 .reportbtn{background:#111827;color:white;border:none;padding:11px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold;font-size:15px}
+.fixbtn{background:#dc2626;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;margin-bottom:10px;cursor:pointer}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:99;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modalbox{background:white;border-radius:15px;padding:18px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
@@ -52,6 +53,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <header><h1>🛒 كاشير عمر الأصبحي</h1><p>نظام مبيعات - تريم / حضرموت</p></header>
 <div class="main">
 <div>
+<button class="fixbtn" onclick="forceRestore()">🚨 المنتجات اختفت؟ اضغط هنا لإرجاعها</button>
 <div class="products" id="products"></div>
 <div class="addbox">
 <b>➕ إضافة منتج جديد</b>
@@ -80,8 +82,6 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
 </div>
 </div>
-
-<!-- نافذة التعديل الجديدة -->
 <div class="modal" id="editModal"><div class="modalbox">
 <h3 style="text-align:center;margin:0 0 10px">✏️ تعديل المنتج</h3>
 <label>اسم المنتج:</label>
@@ -91,7 +91,6 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <button class="savebtn" onclick="saveEdit()">💾 حفظ التعديل</button>
 <button class="closebtn" onclick="closeEdit()">إلغاء</button>
 </div></div>
-
 <div class="modal" id="modal"><div class="modalbox">
 <h3 style="text-align:center;margin:0">📋 تقرير آخر اليوم</h3>
 <pre id="reportText"></pre>
@@ -110,13 +109,23 @@ let defaultProducts=[
 {name:'شوكولاته',price:7,emo:'🍫'},
 {name:'سندويتش',price:10,emo:'🥪'},
 ];
-let KEY='products_omar_v2';
+// نستخدم مفتاح جديد تماما عشان نتجاهل الذاكرة الخربانة القديمة
+let KEY='products_omar_v3';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
+// اذا المحفوظ فاضي او خربان، ارجع للافتراضي غصب
 if(saved && Array.isArray(saved) && saved.length>0){ products=saved; }
-else { localStorage.setItem(KEY, JSON.stringify(products)); }
+else { products=[...defaultProducts]; localStorage.setItem(KEY, JSON.stringify(products)); }
 function saveProducts(){ localStorage.setItem(KEY, JSON.stringify(products)); }
+function forceRestore(){
+  localStorage.removeItem(KEY);
+  localStorage.removeItem('products_omar');
+  localStorage.removeItem('products_omar_v2');
+  products=[...defaultProducts];
+  saveProducts(); renderProducts();
+  alert('تم إرجاع المنتجات ✅ عددها: '+products.length);
+}
 let cart={}; let total=0; let editIndex=-1;
 let sales=[];
 try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
@@ -171,54 +180,4 @@ products.splice(i,1); saveProducts(); renderProducts(); alert('تم حذف '+p.n
 }
 function calcChange(){
 let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
-if(paid==0){document.getElementById('change').innerText='الباقي: 0 ر.س';return;}
-if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch)+' ر.س';}
-else{document.getElementById('change').innerText='الباقي للزبون: '+ch+' ر.س';}
-}
-function renderSales(){
-let sum=0; sales.forEach(s=>sum+=s.total);
-document.getElementById('count').innerText=sales.length;
-document.getElementById('dayTotal').innerText=sum+' ر.س';
-if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
-let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+(sales.length-i)+' - '+s.total+' ر.س - '+s.time+'</div>'; });
-document.getElementById('history').innerHTML=h;
-}
-function sell(){
-if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
-let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
-let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
-let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
-sales.push({total:total,time:time,items:itemsText});
-localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
-alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
-window.print(); cart={}; document.getElementById('paid').value=''; render();
-}
-function resetDay(){
-if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
-sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales(); alert('تم تصفير اليوم ✅');
-}
-function buildReport(){
-let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-let sum=0; sales.forEach(s=>sum+=s.total);
-let avg=sales.length?Math.round(sum/sales.length*100)/100:0;
-let txt='📋 تقرير مبيعات اليوم\n';
-txt+='🛒 كاشير عمر الأصبحي\n';
-txt+='📅 التاريخ: '+dateStr+'\n';
-txt+='----------------------\n';
-txt+='🧾 عدد الفواتير: '+sales.length+'\n';
-txt+='💰 إجمالي اليوم: '+sum+' ر.س\n';
-txt+='📊 متوسط الفاتورة: '+avg+' ر.س\n';
-txt+='----------------------\n';
-if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; }
-else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+s.total+' ر.س - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
-txt+='----------------------\nشكراً - نظام كاشير عمر ✅';
-return txt;
-}
-function showReport(){ document.getElementById('reportText').innerText=buildReport(); document.getElementById('modal').classList.add('show'); }
-function closeReport(){ document.getElementById('modal').classList.remove('show'); }
-function sendWhatsApp(){ let txt=encodeURIComponent(buildReport()); window.open('https://wa.me/?text='+txt,'_blank'); }
-function copyReport(){ let txt=buildReport(); navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ التقرير ✅')); }
-renderProducts(); render(); renderSales();
-</script>
-</body>
-</html>
+if(paid==
