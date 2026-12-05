@@ -11,7 +11,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .main{display:flex;gap:15px;padding:15px;flex-wrap:wrap;justify-content:center}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
 .prod{background:white;border-radius:12px;padding:15px;text-align:center;cursor:pointer}
-.prod:active{border-color:#25D366;border:2px solid #25D366}
+.prod:active{border:2px solid #25D366}
 .prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
 .bill{background:white;width:360px;max-width:100%;border-radius:12px;padding:15px;height:fit-content}
 .bill h2{margin:0 0 10px;text-align:center}
@@ -27,6 +27,12 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .paybox label{font-weight:bold;font-size:14px}
 .paybox input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
 .change{font-size:18px;font-weight:bold;color:#059669;text-align:center;margin-top:5px}
+.sales{background:#f0fdf4;border:2px solid #25D366;border-radius:12px;padding:12px;margin-top:15px}
+.sales h3{margin:0 0 8px;text-align:center;color:#166534}
+.sales .stat{display:flex;justify-content:space-between;font-weight:bold;padding:5px 0}
+.sales .history{max-height:120px;overflow:auto;font-size:13px;background:white;padding:8px;border-radius:8px}
+.sales .history div{padding:4px 0;border-bottom:1px solid #eee}
+.resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:8px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -39,6 +45,13 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
 <input id="newPrice" type="number" placeholder="السعر بالريال مثلاً: 800">
 <button onclick="addNewProduct()">إضافة المنتج</button>
+</div>
+<div class="sales">
+<h3>📊 مبيعات اليوم</h3>
+<div class="stat"><span>عدد الفواتير:</span><span id="count">0</span></div>
+<div class="stat"><span>إجمالي اليوم:</span><span id="dayTotal">0 ريال</span></div>
+<div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
+<button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم (يوم جديد)</button>
 </div>
 </div>
 <div class="bill">
@@ -65,6 +78,10 @@ let products=[
 {name:'سندويتش',price:1000,emo:'🥪'},
 ];
 let cart={}; let total=0;
+let sales = JSON.parse(localStorage.getItem('sales_omar') || '[]');
+let savedProducts = JSON.parse(localStorage.getItem('products_omar') || 'null');
+if(savedProducts) products = savedProducts;
+
 function renderProducts(){
 let h='';
 products.forEach((p,i)=>{
@@ -94,9 +111,10 @@ let n=document.getElementById('newName').value.trim();
 let pr=parseInt(document.getElementById('newPrice').value);
 if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
 products.push({name:n,price:pr,emo:'🛍️'});
+localStorage.setItem('products_omar', JSON.stringify(products));
 renderProducts();
 document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
-alert('تم إضافة '+n+' ✅');
+alert('تم إضافة '+n+' ✅ وبيظل محفوظ');
 }
 function calcChange(){
 let paid=parseInt(document.getElementById('paid').value)||0;
@@ -105,14 +123,35 @@ if(paid==0){document.getElementById('change').innerText='الباقي: 0 ريا�
 if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch)+' ريال';}
 else{document.getElementById('change').innerText='الباقي للزبون: '+ch+' ريال';}
 }
+function renderSales(){
+let sum=0; sales.forEach(s=>sum+=s.total);
+document.getElementById('count').innerText=sales.length;
+document.getElementById('dayTotal').innerText=sum+' ريال';
+if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
+let h='';
+sales.slice().reverse().forEach((s,i)=>{
+h+=`<div>🧾 فاتورة ${sales.length-i} - ${s.total} ريال - ${s.time}</div>`;
+});
+document.getElementById('history').innerHTML=h;
+}
 function sell(){
 if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
 let paid=parseInt(document.getElementById('paid').value)||0;
 let ch=paid-total;
-alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ريال\nالمدفوع: '+paid+' ريال\nالباقي: '+(ch>0?ch:0)+' ريال\nشكراً - كاشير عمر');
+let now=new Date();
+let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+sales.push({total:total,time:time});
+localStorage.setItem('sales_omar', JSON.stringify(sales));
+renderSales();
+alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ريال\nالمدفوع: '+paid+' ريال\nالباقي: '+(ch>0?ch:0)+' ريال\n\nتم حفظ الفاتورة في مبيعات اليوم 💾');
 window.print(); cart={}; document.getElementById('paid').value=''; render();
 }
-renderProducts(); render();
+function resetDay(){
+if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
+sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales));
+renderSales(); alert('تم تصفير اليوم ✅ يوم جديد موفق');
+}
+renderProducts(); render(); renderSales();
 </script>
 </body>
 </html>
