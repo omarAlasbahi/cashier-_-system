@@ -5,57 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كاشير عمر</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f0f2f5}
-header{background:#111827;color:white;padding:15px;text-align:center}
-header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
-.main{display:flex;gap:15px;padding:15px;flex-wrap:wrap;justify-content:center}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
-.prod{background:white;border-radius:12px;padding:12px;text-align:center;cursor:pointer;position:relative}
-.prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
-.prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:3px 6px;border-radius:6px;display:inline-block;margin-top:5px;direction:ltr}
-.prod .tools{position:absolute;top:5px;left:5px;display:flex;gap:4px}
-.prod .tools button{border:none;border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer}
+*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;background-image:radial-gradient(#e9d5ff 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+header{background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:white;padding:22px 15px;text-align:center;box-shadow:0 8px 25px rgba(124,58,237,.35);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-spacing:.5px} header p{margin:7px 0 0;color:#fde68a;font-weight:bold;font-size:14px}
+.main{display:flex;gap:18px;padding:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;width:380px;max-width:100%}
+.prod{background:white;border-radius:20px;padding:16px 12px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid transparent;transition:.2s}
+.prod:active{transform:scale(.96)} .prod:nth-child(8n+1){border-color:#fbcfe8} .prod:nth-child(8n+2){border-color:#bfdbfe} .prod:nth-child(8n+3){border-color:#fde68a} .prod:nth-child(8n+4){border-color:#bbf7d0} .prod:nth-child(8n+5){border-color:#ddd6fe} .prod:nth-child(8n+6){border-color:#fecaca} .prod:nth-child(8n+7){border-color:#fed7aa} .prod:nth-child(8n+8){border-color:#a7f3d0}
+.prod .emo{font-size:42px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1))} .prod b{display:block;margin:10px 0 4px;font-size:16px} .prod span{color:#059669;font-weight:800;font-size:16px}
+.prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:7px;direction:ltr;font-weight:bold}
+.prod .tools{position:absolute;top:8px;left:8px;display:flex;gap:5px}
+.prod .tools button{border:none;border-radius:50%;width:28px;height:28px;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
-.bill{background:white;width:360px;max-width:100%;border-radius:12px;padding:15px;height:fit-content}
-.bill h2{margin:0 0 10px;text-align:center}
-.scanbox{background:#fef3c7;border:3px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px;text-align:center}
-.scanbox label{font-weight:bold;font-size:16px}
-.scanbox input{width:100%;padding:14px;margin-top:7px;border:2px solid #f59e0b;border-radius:8px;font-size:20px;text-align:center;direction:ltr;background:#fffbeb}
-.scanbox small{color:#92400e;font-size:12px}
-.scanok{background:#dcfce7 !important;border-color:#16a34a !important}
-.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
-.row button{background:#fee2e2;border:none;padding:4px 8px;border-radius:5px}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin:15px 0}
-.btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:8px}
-.sell{background:#25D366;color:white}
-.addbox{background:#fff7ed;border:2px dashed #f59e0b;border-radius:12px;padding:12px;margin-top:10px}
-.addbox input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.addbox button{background:#f59e0b;color:white;border:none;padding:10px;width:100%;border-radius:8px;font-weight:bold}
-.paybox{background:#eff6ff;border-radius:10px;padding:12px;margin-top:12px}
-.paybox label{font-weight:bold;font-size:14px}
-.paybox input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.change{font-size:18px;font-weight:bold;color:#059669;text-align:center;margin-top:5px}
-.sales{background:#f0fdf4;border:2px solid #25D366;border-radius:12px;padding:12px;margin-top:15px}
-.sales h3{margin:0 0 8px;text-align:center;color:#166534}
-.sales .stat{display:flex;justify-content:space-between;font-weight:bold;padding:5px 0}
-.sales .history{max-height:120px;overflow:auto;font-size:13px;background:white;padding:8px;border-radius:8px}
-.sales .history div{padding:4px 0;border-bottom:1px solid #eee}
-.resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:8px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold}
-.reportbtn{background:#111827;color:white;border:none;padding:11px;width:100%;border-radius:8px;margin-top:8px;font-weight:bold;font-size:15px}
-.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:99;align-items:center;justify-content:center;padding:15px}
+.bill{background:white;width:380px;max-width:100%;border-radius:24px;padding:18px;height:fit-content;box-shadow:0 12px 35px rgba(0,0,0,.12);border:1px solid #e9d5ff;position:sticky;top:105px}
+.bill h2{margin:0 0 12px;text-align:center;font-size:22px}
+.scanbox{background:linear-gradient(135deg,#fef3c7,#fde68a);border:3px dashed #f59e0b;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
+.scanbox label{font-weight:800;font-size:16px;color:#92400e}
+.scanbox input{width:100%;padding:14px;margin-top:8px;border:2px solid #f59e0b;border-radius:12px;font-size:20px;text-align:center;direction:ltr;background:white;font-weight:bold}
+.scanbox small{color:#92400e;font-size:12px;font-weight:600}
+.scanok{background:#dcfce7 !important;border-color:#16a34a !important;transform:scale(1.02)}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e5e7eb;font-weight:600}
+.row button{background:#fee2e2;border:none;padding:4px 9px;border-radius:20px;font-weight:bold}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:16px 0;background:#f0fdf4;padding:12px;border-radius:14px;border:1px solid #bbf7d0}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 15px rgba(0,0,0,.12)}
+.sell{background:linear-gradient(135deg,#22c55e,#16a34a);color:white}
+.addbox{background:white;border:2px dashed #c4b5fd;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.addbox b{font-size:16px}
+.addbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px}
+.addbox button{background:linear-gradient(135deg,#7c3aed,#db2777);color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800}
+.paybox{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:16px;padding:13px;margin-top:12px;border:1px solid #bfdbfe}
+.paybox label{font-weight:800;font-size:14px}
+.paybox input{width:100%;padding:11px;margin:7px 0;border:1.5px solid #bfdbfe;border-radius:12px;font-size:16px;background:white}
+.change{font-size:18px;font-weight:800;color:#059669;text-align:center;margin-top:5px}
+.sales{background:white;border-radius:20px;padding:14px;margin-top:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #bbf7d0}
+.sales h3{margin:0 0 10px;text-align:center;color:#166534;font-size:18px}
+.sales .stat{display:flex;justify-content:space-between;font-weight:800;padding:6px 0}
+.sales .history{max-height:120px;overflow:auto;font-size:13px;background:#f9fafb;padding:9px;border-radius:12px}
+.sales .history div{padding:5px 0;border-bottom:1px solid #eee}
+.resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:9px;width:100%;border-radius:12px;margin-top:8px;font-weight:800}
+.reportbtn{background:linear-gradient(135deg,#111827,#374151);color:white;border:none;padding:12px;width:100%;border-radius:12px;margin-top:8px;font-weight:800;font-size:15px}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(3px)}
 .modal.show{display:flex}
-.modalbox{background:white;border-radius:15px;padding:18px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
-.modalbox pre{white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:10px;font-family:Arial;font-size:14px;line-height:1.7}
-.modalbox input{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.modalbox label{font-weight:bold;font-size:14px}
-.wabtn{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px}
-.copybtn{background:#e5e7eb;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px}
-.closebtn{background:#111827;color:white;border:none;padding:10px;width:100%;border-radius:10px;margin-top:8px}
-.savebtn{background:#059669;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px;font-size:16px}
+.modalbox{background:white;border-radius:20px;padding:20px;width:380px;max-width:100%;max-height:85vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.modalbox pre{white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:12px;font-family:Arial;font-size:14px;line-height:1.7}
+.modalbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:16px}
+.modalbox label{font-weight:800;font-size:14px}
+.wabtn{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px}
+.copybtn{background:#e5e7eb;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px}
+.closebtn{background:#111827;color:white;border:none;padding:10px;width:100%;border-radius:12px;margin-top:8px}
+.savebtn{background:#059669;color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px;font-size:16px}
 </style>
 </head>
 <body>
-<header><h1>🛒 كاشير عمر الأصبحي</h1><p>نظام مبيعات - تريم / حضرموت</p></header>
+<header><h1>🛒 كاشير عمر الأصبحي ✨</h1><p>⭐ نظام مبيعات فخم - تريم / حضرموت ⭐</p></header>
 <div class="main">
 <div>
 <div class="products" id="products"></div>
@@ -64,19 +66,19 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
 <input id="newPrice" type="number" placeholder="السعر بالريال السعودي مثلاً: 5">
 <input id="newBarcode" placeholder="امسح الباركود هنا بالجهاز" inputmode="numeric">
-<button onclick="addNewProduct()">إضافة المنتج</button>
+<button onclick="addNewProduct()">إضافة المنتج ✨</button>
 </div>
 <div class="sales">
-<h3>📊 مبيعات اليوم</h3>
-<div class="stat"><span>عدد الفواتير:</span><span id="count">0</span></div>
-<div class="stat"><span>إجمالي اليوم:</span><span id="dayTotal">0 ر.س</span></div>
+<h3>📊 مبيعات اليوم 💰</h3>
+<div class="stat"><span>🧾 عدد الفواتير:</span><span id="count">0</span></div>
+<div class="stat"><span>💰 إجمالي اليوم:</span><span id="dayTotal">0 ر.س</span></div>
 <div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
 <button class="reportbtn" onclick="showReport()">📋 تقرير آخر اليوم</button>
 <button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم (يوم جديد)</button>
 </div>
 </div>
 <div class="bill">
-<h2>🧾 الفاتورة</h2>
+<h2>🧾 الفاتورة ✨</h2>
 <div class="scanbox" id="scanBox">
 <label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
@@ -89,7 +91,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()" onfocus="typingPaid=true" onblur="typingPaid=false">
 <div class="change" id="change">الباقي: 0 ر.س</div>
 </div>
-<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
+<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة 🖨️</button>
 </div>
 </div>
 <div class="modal" id="editModal"><div class="modalbox">
@@ -122,7 +124,7 @@ let defaultProducts=[
 {name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
 {name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
 ];
-let KEY='products_omar_v9';
+let KEY='products_omar_v10';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
