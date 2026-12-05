@@ -11,7 +11,6 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 .main{display:flex;gap:15px;padding:15px;flex-wrap:wrap;justify-content:center}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:360px;max-width:100%}
 .prod{background:white;border-radius:12px;padding:12px;text-align:center;cursor:pointer;position:relative}
-.prod:active{border:2px solid #25D366}
 .prod .emo{font-size:35px} .prod b{display:block;margin:8px 0 3px} .prod span{color:#059669;font-weight:bold}
 .prod .tools{position:absolute;top:5px;left:5px;display:flex;gap:4px}
 .prod .tools button{border:none;border-radius:6px;padding:4px 6px;font-size:12px;cursor:pointer}
@@ -56,7 +55,6 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
 <input id="newPrice" type="number" placeholder="السعر بالريال مثلاً: 800">
 <button onclick="addNewProduct()">إضافة المنتج</button>
-<button onclick="resetProducts()" style="background:#111827;margin-top:8px">🔄 استرجاع المنتجات الافتراضية</button>
 </div>
 <div class="sales">
 <h3>📊 مبيعات اليوم</h3>
@@ -87,6 +85,9 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <button class="closebtn" onclick="closeReport()">إغلاق</button>
 </div></div>
 <script>
+// ===== المنتجات المسجلة في الكود =====
+// اذا تبغى تضيف منتج من الكود نفسه، ضيف سطر هنا وغير رقم النسخة تحت من v2 الى v3
+// مثال: {name:'عصير مانجو',price:800,emo:'🥭'},
 let defaultProducts=[
 {name:'عصير',price:500,emo:'🧃'},
 {name:'ماء',price:200,emo:'💧'},
@@ -97,22 +98,24 @@ let defaultProducts=[
 {name:'شوكولاته',price:700,emo:'🍫'},
 {name:'سندويتش',price:1000,emo:'🥪'},
 ];
-let products = [...defaultProducts];
-let cart={}; let total=0;
-let sales = JSON.parse(localStorage.getItem('sales_omar') || '[]');
-let savedProducts = JSON.parse(localStorage.getItem('products_omar') || 'null');
-// اصلاح: اذا المحفوظ فاضي او خربان، ارجع للافتراضي
-if(savedProducts && Array.isArray(savedProducts) && savedProducts.length > 0) products = savedProducts;
-else { products = [...defaultProducts]; localStorage.setItem('products_omar', JSON.stringify(products)); }
-function resetProducts(){
-if(!confirm('ترجع المنتجات الاصلية؟ منتجاتك الحالية بتنحذف')) return;
-products=[...defaultProducts]; localStorage.setItem('products_omar', JSON.stringify(products)); renderProducts(); alert('رجعت المنتجات ✅');
+let KEY='products_omar_v2'; // غير هذا الرقم كل ما تعدل المنتجات في الكود
+let products=[...defaultProducts];
+let saved=null;
+try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
+if(saved && Array.isArray(saved) && saved.length>0){
+  products=saved;
+} else {
+  // اول مرة: سجل منتجات الكود في ذاكرة الجوال
+  localStorage.setItem(KEY, JSON.stringify(products));
 }
-function saveProducts(){ localStorage.setItem('products_omar', JSON.stringify(products)); }
+function saveProducts(){ localStorage.setItem(KEY, JSON.stringify(products)); }
+let cart={}; let total=0;
+let sales=[];
+try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
 function renderProducts(){
 let h='';
 products.forEach((p,i)=>{
-h+=`<div class="prod" onclick="add(${i})"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct(${i})">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct(${i})">❌</button></div><div class="emo">${p.emo}</div><b>${p.name}</b><span>${p.price} ريال</span></div>`;
+h+='<div class="prod" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ريال</span></div>';
 });
 document.getElementById('products').innerHTML=h;
 }
@@ -122,7 +125,7 @@ let html=''; total=0;
 for(let n in cart){
 let q=cart[n]; let p=products.find(x=>x.name==n); if(!p) continue;
 let sum=q*p.price; total+=sum;
-html+=`<div class="row"><span>${n} × ${q}</span><span>${sum} <button onclick="del('${n}')">x</button></span></div>`;
+html+='<div class="row"><span>'+n+' × '+q+'</span><span>'+sum+' <button onclick="del(\''+n+'\')">x</button></span></div>';
 }
 document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p>';
 document.getElementById('total').innerText=total+' ريال'; calcChange();
@@ -133,7 +136,7 @@ let n=document.getElementById('newName').value.trim();
 let pr=parseInt(document.getElementById('newPrice').value);
 if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
 products.push({name:n,price:pr,emo:'🛍️'}); saveProducts(); renderProducts();
-document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('تم إضافة '+n+' ✅');
+document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('تم تسجيل '+n+' ✅ والحين بينحفظ حتى لو حدثت الصفحة');
 }
 function editProduct(i){
 let p=products[i];
@@ -141,7 +144,7 @@ let newName=prompt('عدل اسم المنتج:', p.name); if(newName===null) re
 let newPrice=prompt('عدل سعر المنتج:', p.price); if(newPrice===null) return;
 newPrice=parseInt(newPrice);
 if(!newName.trim() || !newPrice){alert('الاسم والسعر لازم يكونون صح');return;}
-products[i]={name:newName.trim(), price:newPrice, emo:p.emo}; saveProducts(); renderProducts(); render(); alert('تم تعديل المنتج ✅');
+products[i]={name:newName.trim(), price:newPrice, emo:p.emo}; saveProducts(); renderProducts(); render(); alert('تم تعديل وحفظ المنتج ✅');
 }
 function deleteProduct(i){
 let p=products[i]; if(!confirm('متأكد تبغى تحذف '+p.name+' ؟')) return;
@@ -155,4 +158,48 @@ else{document.getElementById('change').innerText='الباقي للزبون: '+c
 }
 function renderSales(){
 let sum=0; sales.forEach(s=>sum+=s.total);
-document.getElementBy
+document.getElementById('count').innerText=sales.length;
+document.getElementById('dayTotal').innerText=sum+' ريال';
+if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
+let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+(sales.length-i)+' - '+s.total+' ريال - '+s.time+'</div>'; });
+document.getElementById('history').innerHTML=h;
+}
+function sell(){
+if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
+let paid=parseInt(document.getElementById('paid').value)||0; let ch=paid-total;
+let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
+sales.push({total:total,time:time,items:itemsText});
+localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
+alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ريال\nالباقي: '+(ch>0?ch:0)+' ريال');
+window.print(); cart={}; document.getElementById('paid').value=''; render();
+}
+function resetDay(){
+if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
+sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales(); alert('تم تصفير اليوم ✅');
+}
+function buildReport(){
+let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+let sum=0; sales.forEach(s=>sum+=s.total);
+let avg=sales.length?Math.round(sum/sales.length):0;
+let txt='📋 تقرير مبيعات اليوم\n';
+txt+='🛒 كاشير عمر الأصبحي\n';
+txt+='📅 التاريخ: '+dateStr+'\n';
+txt+='----------------------\n';
+txt+='🧾 عدد الفواتير: '+sales.length+'\n';
+txt+='💰 إجمالي اليوم: '+sum+' ريال\n';
+txt+='📊 متوسط الفاتورة: '+avg+' ريال\n';
+txt+='----------------------\n';
+if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; }
+else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+s.total+' ريال - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
+txt+='----------------------\nشكراً - نظام كاشير عمر ✅';
+return txt;
+}
+function showReport(){ document.getElementById('reportText').innerText=buildReport(); document.getElementById('modal').classList.add('show'); }
+function closeReport(){ document.getElementById('modal').classList.remove('show'); }
+function sendWhatsApp(){ let txt=encodeURIComponent(buildReport()); window.open('https://wa.me/?text='+txt,'_blank'); }
+function copyReport(){ let txt=buildReport(); navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ التقرير ✅')); }
+renderProducts(); render(); renderSales();
+</script>
+</body>
+</html>
