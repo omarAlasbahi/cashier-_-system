@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كاشير عمر</title>
 <style>
-*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;background-image:radial-gradient(#e9d5ff 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;min-height:100vh}
 header{background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:white;padding:22px 15px;text-align:center;box-shadow:0 8px 25px rgba(124,58,237,.35);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-spacing:.5px} header p{margin:7px 0 0;color:#fde68a;font-weight:bold;font-size:14px}
 .main{display:flex;gap:18px;padding:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
@@ -57,7 +57,7 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 </style>
 </head>
 <body>
-<header><h1>🛒 كاشير عمر الأصبحي ✨</h1><p>⭐ نظام مبيعات فخم - تريم / حضرموت ⭐</p></header>
+<header><h1>🛒 كاشير عمر الأصبحي</h1><p>نظام مبيعات - تريم / حضرموت</p></header>
 <div class="main">
 <div>
 <div class="products" id="products"></div>
@@ -66,10 +66,10 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 <input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
 <input id="newPrice" type="number" placeholder="السعر بالريال السعودي مثلاً: 5">
 <input id="newBarcode" placeholder="امسح الباركود هنا بالجهاز" inputmode="numeric">
-<button onclick="addNewProduct()">إضافة المنتج ✨</button>
+<button onclick="addNewProduct()">إضافة المنتج</button>
 </div>
 <div class="sales">
-<h3>📊 مبيعات اليوم 💰</h3>
+<h3>📊 مبيعات اليوم</h3>
 <div class="stat"><span>🧾 عدد الفواتير:</span><span id="count">0</span></div>
 <div class="stat"><span>💰 إجمالي اليوم:</span><span id="dayTotal">0 ر.س</span></div>
 <div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
@@ -78,7 +78,7 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 </div>
 </div>
 <div class="bill">
-<h2>🧾 الفاتورة ✨</h2>
+<h2>🧾 الفاتورة</h2>
 <div class="scanbox" id="scanBox">
 <label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
@@ -91,7 +91,7 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 <input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()" onfocus="typingPaid=true" onblur="typingPaid=false">
 <div class="change" id="change">الباقي: 0 ر.س</div>
 </div>
-<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة 🖨️</button>
+<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
 </div>
 </div>
 <div class="modal" id="editModal"><div class="modalbox">
@@ -124,7 +124,7 @@ let defaultProducts=[
 {name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
 {name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
 ];
-let KEY='products_omar_v10';
+let KEY='products_omar_v11';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
