@@ -122,7 +122,7 @@ let defaultProducts=[
 {name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
 {name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
 ];
-let KEY='products_omar_v7';
+let KEY='products_omar_v9';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
@@ -160,7 +160,6 @@ clearTimeout(scanTimer);
 scanTimer=setTimeout(()=>{ if(el.value.trim().length>=4) scanBarcode(); },400);
 });
 paid.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); typingPaid=false; focusBarcode(); } });
-// ما عاد نرجع المؤشر غصب - بس لما تضغط في أي مكان فاضي
 document.body.addEventListener('click', (e)=>{ if(e.target.tagName!=='INPUT' && e.target.tagName!=='BUTTON' && !e.target.closest('.modal')){ focusBarcode(); } });
 el.focus();
 });
@@ -224,15 +223,28 @@ if(sales.length==0){document.getElementById('history').innerHTML='<div style="te
 let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+(sales.length-i)+' - '+s.total+' ر.س - '+s.time+'</div>'; });
 document.getElementById('history').innerHTML=h;
 }
+function printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, timeStr){
+let rows='';
+for(let n in cartCopy){ let q=cartCopy[n]; let p=products.find(x=>x.name==n); if(!p) continue; let sum=q*p.price; rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:16px"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س</span></div>'; }
+let html='<html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة</title><style>body{font-family:Arial;width:80mm;margin:0 auto;padding:10px;text-align:center} hr{border:none;border-top:1px dashed black;margin:8px 0} .tot{display:flex;justify-content:space-between;font-weight:bold;font-size:18px}</style></head><body>';
+html+='<h3 style="margin:0">🛒 كاشير عمر الأصبحي</h3><p style="margin:5px 0">تريم / حضرموت</p><p style="margin:5px 0">'+dateStr+' - '+timeStr+'</p><hr>'+rows+'<hr><div class="tot"><span>الإجمالي:</span><span>'+totalCopy+' ر.س</span></div>';
+if(paidCopy>0){ html+='<div style="display:flex;justify-content:space-between"><span>المدفوع:</span><span>'+paidCopy+' ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الباقي:</span><span>'+changeCopy+' ر.س</span></div>'; }
+html+='<hr><p>شكراً لزيارتكم ❤️</p><p>نظام كاشير عمر</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),500)}<\/script></body></html>';
+let w=window.open('', '_blank', 'width=320,height=500');
+w.document.write(html); w.document.close();
+}
 function sell(){
 if(total==0){alert('الفاتورة فاضية! امسح منتج أولاً');return;}
 let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
 let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+let dateStr=now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
 let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
 sales.push({total:total,time:time,items:itemsText});
 localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
+let cartCopy={...cart}; let totalCopy=total; let paidCopy=paid; let changeCopy=ch>0?ch:0;
 alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
-window.print(); cart={}; document.getElementById('paid').value=''; render();
+printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, time);
+cart={}; document.getElementById('paid').value=''; render();
 typingPaid=false; setTimeout(focusBarcode,300);
 }
 function resetDay(){
