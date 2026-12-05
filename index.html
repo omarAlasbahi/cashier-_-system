@@ -136,4 +136,89 @@ let sum=q*p.price; total+=sum;
 html+='<div class="row"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س <button onclick="del(\''+n+'\')">x</button></span></div>';
 }
 document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">اضغط على أي منتج لإضافته</p>';
-document.getElementById('total').innerText=total
+document.getElementById('total').innerText=total+' ر.س'; calcChange();
+}
+function del(n){delete cart[n]; render();}
+function addNewProduct(){
+let n=document.getElementById('newName').value.trim();
+let pr=parseFloat(document.getElementById('newPrice').value);
+if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
+products.push({name:n,price:pr,emo:'🛍️'}); saveProducts(); renderProducts();
+document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('تم تسجيل '+n+' ✅');
+}
+function editProduct(i){
+editIndex=i;
+let p=products[i];
+document.getElementById('editName').value=p.name;
+document.getElementById('editPrice').value=p.price;
+document.getElementById('editModal').classList.add('show');
+}
+function closeEdit(){ document.getElementById('editModal').classList.remove('show'); }
+function saveEdit(){
+if(editIndex<0) return;
+let newName=document.getElementById('editName').value.trim();
+let newPrice=parseFloat(document.getElementById('editPrice').value);
+if(!newName){alert('اكتب اسم المنتج');return;}
+if(!newPrice && newPrice!==0){alert('اكتب السعر بالريال السعودي');return;}
+let oldEmo=products[editIndex].emo;
+products[editIndex]={name:newName, price:newPrice, emo:oldEmo};
+saveProducts(); renderProducts(); render(); closeEdit();
+alert('تم تعديل المنتج ✅\n'+newName+' صار سعره '+newPrice+' ر.س');
+}
+function deleteProduct(i){
+let p=products[i]; if(!confirm('متأكد تبغى تحذف '+p.name+' ؟')) return;
+products.splice(i,1); saveProducts(); renderProducts(); alert('تم حذف '+p.name+' ✅');
+}
+function calcChange(){
+let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
+if(paid==0){document.getElementById('change').innerText='الباقي: 0 ر.س';return;}
+if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch)+' ر.س';}
+else{document.getElementById('change').innerText='الباقي للزبون: '+ch+' ر.س';}
+}
+function renderSales(){
+let sum=0; sales.forEach(s=>sum+=s.total);
+document.getElementById('count').innerText=sales.length;
+document.getElementById('dayTotal').innerText=sum+' ر.س';
+if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
+let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+(sales.length-i)+' - '+s.total+' ر.س - '+s.time+'</div>'; });
+document.getElementById('history').innerHTML=h;
+}
+function sell(){
+if(total==0){alert('الفاتورة فاضية! اختر منتج أولاً');return;}
+let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
+let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
+sales.push({total:total,time:time,items:itemsText});
+localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
+alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
+window.print(); cart={}; document.getElementById('paid').value=''; render();
+}
+function resetDay(){
+if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
+sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales(); alert('تم تصفير اليوم ✅');
+}
+function buildReport(){
+let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+let sum=0; sales.forEach(s=>sum+=s.total);
+let avg=sales.length?Math.round(sum/sales.length*100)/100:0;
+let txt='📋 تقرير مبيعات اليوم\n';
+txt+='🛒 كاشير عمر الأصبحي\n';
+txt+='📅 التاريخ: '+dateStr+'\n';
+txt+='----------------------\n';
+txt+='🧾 عدد الفواتير: '+sales.length+'\n';
+txt+='💰 إجمالي اليوم: '+sum+' ر.س\n';
+txt+='📊 متوسط الفاتورة: '+avg+' ر.س\n';
+txt+='----------------------\n';
+if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; }
+else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+s.total+' ر.س - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
+txt+='----------------------\nشكراً - نظام كاشير عمر ✅';
+return txt;
+}
+function showReport(){ document.getElementById('reportText').innerText=buildReport(); document.getElementById('modal').classList.add('show'); }
+function closeReport(){ document.getElementById('modal').classList.remove('show'); }
+function sendWhatsApp(){ let txt=encodeURIComponent(buildReport()); window.open('https://wa.me/?text='+txt,'_blank'); }
+function copyReport(){ let txt=buildReport(); navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ التقرير ✅')); }
+renderProducts(); render(); renderSales();
+</script>
+</body>
+</html>
