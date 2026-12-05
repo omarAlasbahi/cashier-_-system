@@ -80,13 +80,13 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <div class="scanbox" id="scanBox">
 <label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
-<small>خلي المؤشر هنا دائماً، وامسح أي منتج</small>
+<small>خلي المؤشر هنا وامسح، ولما تبغى تكتب المبلغ اضغط على خانة المبلغ</small>
 </div>
 <div id="items"><p style="text-align:center;color:#999">امسح الباركود بالجهاز أو اضغط على المنتج</p></div>
 <div class="total"><span>الإجمالي:</span><span id="total">0 ر.س</span></div>
 <div class="paybox">
 <label>💵 كم عطاك الزبون؟ (ر.س)</label>
-<input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()">
+<input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()" onfocus="typingPaid=true" onblur="typingPaid=false">
 <div class="change" id="change">الباقي: 0 ر.س</div>
 </div>
 <button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
@@ -111,6 +111,7 @@ header h1{margin:0;font-size:22px} header p{margin:5px 0 0;color:#9ca3af}
 <button class="closebtn" onclick="closeReport()">إغلاق</button>
 </div></div>
 <script>
+let typingPaid=false;
 let defaultProducts=[
 {name:'عصير',price:5,emo:'🧃',barcode:'1001'},
 {name:'ماء',price:2,emo:'💧',barcode:'1002'},
@@ -121,7 +122,7 @@ let defaultProducts=[
 {name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
 {name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
 ];
-let KEY='products_omar_v6';
+let KEY='products_omar_v7';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
@@ -132,6 +133,7 @@ let cart={}; let total=0; let editIndex=-1;
 let sales=[];
 try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
 function beep(){ try{ let a=new (window.AudioContext||window.webkitAudioContext)(); let o=a.createOscillator(); o.frequency.value=880; o.connect(a.destination); o.start(); setTimeout(()=>o.stop(),120); }catch(e){} }
+function focusBarcode(){ if(!typingPaid && !document.querySelector('.modal.show')){ let el=document.getElementById('barcodeInput'); if(document.activeElement!==document.getElementById('paid')) el.focus(); } }
 function renderProducts(){
 let h='';
 products.forEach((p,i)=>{
@@ -145,18 +147,21 @@ let code=el.value.trim();
 if(!code) return;
 let idx=products.findIndex(p=> String(p.barcode||'').trim()===String(code).trim() );
 if(idx>=0){ add(idx); beep(); let box=document.getElementById('scanBox'); box.classList.add('scanok'); setTimeout(()=>box.classList.remove('scanok'),300); el.value=''; }
-else { alert('⚠️ الباركود '+code+' مو موجود!\n\nاضغط ✏️ على المنتج وعدّل باركوده، أو أضفه كمنتج جديد.\nامسح الباركود من العلبة وحطه في خانة الباركود.'); el.value=''; }
-setTimeout(()=>el.focus(),50);
+else { alert('⚠️ الباركود '+code+' مو موجود!\nاضغط ✏️ على المنتج وعدّل باركوده، أو أضفه كمنتج جديد.'); el.value=''; }
+setTimeout(focusBarcode,50);
 }
 let scanTimer=null;
 document.addEventListener('DOMContentLoaded', ()=>{
 let el=document.getElementById('barcodeInput');
+let paid=document.getElementById('paid');
 el.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); scanBarcode(); } });
 el.addEventListener('input', ()=>{
 clearTimeout(scanTimer);
 scanTimer=setTimeout(()=>{ if(el.value.trim().length>=4) scanBarcode(); },400);
 });
-el.addEventListener('blur', ()=>{ setTimeout(()=>{ if(!document.querySelector('.modal.show')) el.focus(); },300); });
+paid.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); typingPaid=false; focusBarcode(); } });
+// ما عاد نرجع المؤشر غصب - بس لما تضغط في أي مكان فاضي
+document.body.addEventListener('click', (e)=>{ if(e.target.tagName!=='INPUT' && e.target.tagName!=='BUTTON' && !e.target.closest('.modal')){ focusBarcode(); } });
 el.focus();
 });
 function add(i){ let p=products[i]; cart[p.name]=(cart[p.name]||0)+1; render(); }
@@ -188,7 +193,7 @@ document.getElementById('editBarcode').value=p.barcode||'';
 document.getElementById('editModal').classList.add('show');
 setTimeout(()=>document.getElementById('editBarcode').focus(),200);
 }
-function closeEdit(){ document.getElementById('editModal').classList.remove('show'); setTimeout(()=>document.getElementById('barcodeInput').focus(),200); }
+function closeEdit(){ document.getElementById('editModal').classList.remove('show'); setTimeout(focusBarcode,200); }
 function saveEdit(){
 if(editIndex<0) return;
 let newName=document.getElementById('editName').value.trim();
@@ -228,7 +233,7 @@ sales.push({total:total,time:time,items:itemsText});
 localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
 alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
 window.print(); cart={}; document.getElementById('paid').value=''; render();
-setTimeout(()=>document.getElementById('barcodeInput').focus(),300);
+typingPaid=false; setTimeout(focusBarcode,300);
 }
 function resetDay(){
 if(!confirm('متأكد تبغى تصفر مبيعات اليوم؟'))return;
