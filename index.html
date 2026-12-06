@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير عمر - فاتورة بيع</title>
+<title>كاشير الدمام سوبر - فاتورة بيع</title>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;min-height:100vh}
@@ -75,7 +75,7 @@ header{flex-direction:column} .main{flex-direction:column;align-items:center} .l
 </style>
 </head>
 <body>
-<header><div><h1>🛒 كاشير عمر الأصبحي</h1><p>تريم / حضرموت - فاتورة بيع</p></div><div class="zatca-badge">✅ متوافق مع نظام الفاتورة الإلكترونية</div></header>
+<header><div><h1>🛒 كاشير الدمام سوبر</h1><p>الدمام - فاتورة بيع</p></div><div class="zatca-badge">✅ متوافق مع نظام الفاتورة الإلكترونية</div></header>
 <div class="main">
 <div class="right">
 <button class="products-btn" onclick="openProducts()">🛍️ المنتجات<small>اضغط هنا لعرض كل المنتجات</small></button>
@@ -134,10 +134,10 @@ header{flex-direction:column} .main{flex-direction:column;align-items:center} .l
 </div></div>
 <div class="modal" id="settingsModal"><div class="modalbox">
 <h3 style="text-align:center;margin:0 0 10px">⚙️ إعدادات المحل - الفاتورة الإلكترونية</h3>
-<label>اسم المحل:</label><input id="setName" placeholder="كاشير عمر الأصبحي">
+<label>اسم المحل:</label><input id="setName" placeholder="كاشير الدمام سوبر">
 <label>الرقم الضريبي (15 رقم):</label><input id="setVat" placeholder="300123456700003" inputmode="numeric">
 <label>السجل التجاري:</label><input id="setCr" placeholder="1010123456">
-<label>العنوان:</label><input id="setAddress" placeholder="تريم / حضرموت">
+<label>العنوان:</label><input id="setAddress" placeholder="الدمام">
 <label>رقم الجوال (اختياري):</label><input id="setPhone" placeholder="05xxxxxxxx">
 <button class="savebtn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
 <button class="closebtn" onclick="closeSettings()">إلغاء</button>
@@ -160,8 +160,8 @@ header{flex-direction:column} .main{flex-direction:column;align-items:center} .l
 </div></div>
 <script>
 let typingPaid=false;
-let shopSettings={name:'كاشير عمر الأصبحي',vat:'300123456700003',cr:'1010123456',address:'تريم / حضرموت',phone:''};
-try{ let s=JSON.parse(localStorage.getItem('shop_omar_zatca')||'null'); if(s) shopSettings={...shopSettings,...s}; }catch(e){}
+let shopSettings={name:'كاشير الدمام سوبر',vat:'300123456700003',cr:'1010123456',address:'الدمام',phone:''};
+try{ let s=JSON.parse(localStorage.getItem('shop_omar_zatca')||'null'); if(s) { shopSettings={...shopSettings, vat:s.vat, cr:s.cr, phone:s.phone}; if(s.name && !s.name.includes('عمر') && !s.name.includes('تريم')) shopSettings.name=s.name; if(s.address && !s.address.includes('تريم') && !s.address.includes('حضرموت')) shopSettings.address=s.address; } }catch(e){}
 function saveShop(){ localStorage.setItem('shop_omar_zatca', JSON.stringify(shopSettings)); }
 let defaultProducts=[
 {name:'عصير',price:5,emo:'🧃',barcode:'1001',stock:50},
@@ -208,7 +208,7 @@ let txt='⚠️ تنبيه مخزون: '+lows.join(' ، ');
 if(lows.length>0){ alertEl.style.display='block'; alertEl.innerHTML=txt; alertEl2.style.display='block'; alertEl2.innerHTML=txt; } else { alertEl.style.display='none'; alertEl2.style.display='none'; }
 }
 function printOneBarcode(i){ openBarcodeWindow([products[i]], 'باركود - '+products[i].name); }
-function printAllBarcodes(){ openBarcodeWindow(products, 'كل الباركودات - كاشير عمر'); }
+function printAllBarcodes(){ openBarcodeWindow(products, 'كل الباركودات - كاشير الدمام سوبر'); }
 function openBarcodeWindow(list, title){
 let w=window.open('','_blank','width=800,height=600');
 let html='<html dir="rtl"><head><meta charset="UTF-8"><title>'+title+'</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center} .grid{display:flex;flex-wrap:wrap;gap:15px;justify-content:center} .item{border:1.5px dashed #333;padding:12px 18px;border-radius:8px;width:220px} .item b{font-size:16px} .item .pr{color:#059669;font-weight:bold} @media print{ .noPrint{display:none} }</style></head><body><h2>'+title+'</h2><button class="noPrint" onclick="window.print()" style="padding:12px 25px;font-size:16px;background:#111827;color:white;border:none;border-radius:10px">🖨️ طباعة</button><br><br><div class="grid">';
@@ -355,7 +355,7 @@ html+='<div style="display:flex;justify-content:space-between"><span>ض.ق.م 15
 html+='<div class="tot" style="font-size:16px;margin-top:5px"><span>الإجمالي شامل الضريبة:</span><span>'+totalCopy.toFixed(2)+' ر.س</span></div>';
 if(paidCopy>0){ html+='<div style="display:flex;justify-content:space-between;margin-top:5px"><span>المدفوع:</span><span>'+paidCopy.toFixed(2)+' ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الباقي:</span><span>'+changeCopy.toFixed(2)+' ر.س</span></div>'; }
 html+='<hr><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(qrData)+'" style="width:130px;height:130px"><p class="small">امسح الكود للتحقق من الفاتورة<br>متوافق مع نظام الفاتورة الإلكترونية</p>';
-html+='<hr><p>شكراً لزيارتكم ❤️</p><p class="small">نظام كاشير عمر - فاتورة بيع</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),600)}<\/script></body></html>';
+html+='<hr><p>شكراً لزيارتكم ❤️</p><p class="small">نظام كاشير الدمام سوبر - فاتورة بيع</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),600)}<\/script></body></html>';
 let w=window.open('', '_blank', 'width=340,height=600');
 w.document.write(html); w.document.close();
 }
@@ -394,7 +394,7 @@ txt+='💰 إجمالي شامل الضريبة: '+sum.toFixed(2)+' ر.س\n';
 txt+='📊 متوسط الفاتورة: '+avg+' ر.س\n----------------------\n';
 if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; } else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+(s.invoice||'')+' - '+s.total.toFixed(2)+' ر.س - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
 txt+='----------------------\n📦 المخزون:\n'; products.forEach(p=>{ txt+='- '+p.name+': '+(p.stock||0)+' حبة\n'; });
-txt+='----------------------\nشكراً - نظام كاشير عمر ✅';
+txt+='----------------------\nشكراً - نظام كاشير الدمام سوبر ✅';
 return txt;
 }
 function showReport(){ document.getElementById('reportText').innerText=buildReport(); document.getElementById('modal').classList.add('show'); }
