@@ -10,10 +10,13 @@
 header{background:linear-gradient(135deg,#0f5132,#198754,#20c997);color:white;padding:14px 15px;text-align:center;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h1{margin:0;font-size:22px} header p{margin:3px 0 0;color:#d1e7dd;font-size:12px}
 .zatca-badge{background:#fff;color:#0f5132;padding:5px 12px;border-radius:20px;font-weight:800;font-size:11px;white-space:nowrap}
-.main{display:flex;flex-direction:row;gap:16px;padding:16px;align-items:flex-start;max-width:1400px;margin:0 auto}
-.right{flex:1;min-width:0}
-.left{width:380px;flex-shrink:0;position:sticky;top:75px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.main{display:flex;flex-direction:row;gap:16px;padding:16px;align-items:flex-start;max-width:1200px;margin:0 auto;justify-content:center}
+.right{flex:1;min-width:0;max-width:500px}
+.left{width:420px;flex-shrink:0;position:sticky;top:75px}
+.products-btn{width:100%;background:linear-gradient(135deg,#7c3aed,#db2777);color:white;border:none;padding:18px;border-radius:18px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.35);margin-bottom:14px}
+.products-btn:active{transform:scale(.97)}
+.products-btn small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:3px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .prod{background:white;border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #e5e7eb}
 .prod:active{transform:scale(.96)} .prod.out{opacity:.45;filter:grayscale(1)} .prod.low{border-color:#ef4444 !important}
 .prod .emo{font-size:36px} .prod b{display:block;margin:8px 0 3px;font-size:15px} .prod span{color:#059669;font-weight:800;font-size:15px}
@@ -24,7 +27,7 @@ header h1{margin:0;font-size:22px} header p{margin:3px 0 0;color:#d1e7dd;font-si
 .prod .tools button{border:none;border-radius:50%;width:26px;height:26px;font-size:12px;cursor:pointer}
 .editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
 .printbtn{background:#fef3c7;border:none;padding:6px 8px;border-radius:10px;font-size:11px;font-weight:800;margin-top:5px;width:100%}
-.bottom-row{display:flex;gap:14px;margin-top:14px}
+.bottom-row{display:flex;gap:14px;margin-top:14px;flex-direction:column}
 .addbox{flex:1;background:white;border:2px dashed #a7f3d0;border-radius:18px;padding:13px}
 .addbox b{font-size:15px} .addbox input{width:100%;padding:10px;margin:5px 0;border:1.5px solid #e5e7eb;border-radius:11px;font-size:14px}
 .addbox button{background:linear-gradient(135deg,#198754,#0f5132);color:white;border:none;padding:11px;width:100%;border-radius:11px;font-weight:800}
@@ -57,6 +60,7 @@ header h1{margin:0;font-size:22px} header p{margin:3px 0 0;color:#d1e7dd;font-si
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modalbox{background:white;border-radius:20px;padding:20px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
+.modalbox.big{width:750px}
 .modalbox pre{white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:12px;font-family:Arial;font-size:14px;line-height:1.7}
 .modalbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:16px}
 .modalbox label{font-weight:800;font-size:14px}
@@ -64,8 +68,9 @@ header h1{margin:0;font-size:22px} header p{margin:3px 0 0;color:#d1e7dd;font-si
 .copybtn{background:#e5e7eb;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px}
 .closebtn{background:#111827;color:white;border:none;padding:10px;width:100%;border-radius:12px;margin-top:8px}
 .savebtn{background:#059669;color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px;font-size:16px}
+.searchProd{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:12px;font-size:16px;margin-bottom:12px}
 @media(max-width:900px){
-header{flex-direction:column} .main{flex-direction:column} .left{width:100%;position:static} .products{grid-template-columns:repeat(2,1fr)} .bottom-row{flex-direction:column}
+header{flex-direction:column} .main{flex-direction:column;align-items:center} .left{width:100%;position:static} .right{width:100%} .products{grid-template-columns:repeat(2,1fr)} .modalbox.big{width:100%}
 }
 </style>
 </head>
@@ -73,9 +78,8 @@ header{flex-direction:column} .main{flex-direction:column} .left{width:100%;posi
 <header><div><h1>🛒 كاشير عمر الأصبحي</h1><p>تريم / حضرموت - فاتورة بيع</p></div><div class="zatca-badge">✅ متوافق مع نظام الفاتورة الإلكترونية</div></header>
 <div class="main">
 <div class="right">
+<button class="products-btn" onclick="openProducts()">🛍️ المنتجات<small>اضغط هنا لعرض كل المنتجات</small></button>
 <div id="lowAlert" class="lowalert"></div>
-<div class="products" id="products"></div>
-<button class="printall" onclick="printAllBarcodes()">🏷️ طباعة كل الباركودات</button>
 <div class="bottom-row">
 <div class="addbox">
 <b>➕ إضافة منتج جديد</b>
@@ -105,7 +109,7 @@ header{flex-direction:column} .main{flex-direction:column} .left{width:100%;posi
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
 <small>خلي المؤشر هنا وامسح</small>
 </div>
-<div id="items"><p style="text-align:center;color:#999">امسح الباركود أو اضغط على المنتج</p></div>
+<div id="items"><p style="text-align:center;color:#999">امسح الباركود أو اضغط على زر المنتجات</p></div>
 <div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
 <div class="vatline"><span>الإجمالي قبل الضريبة:</span><span id="beforeVat">0.00 ر.س</span></div>
 <div class="vatline"><span>ضريبة القيمة المضافة 15%:</span><span id="vatAmt">0.00 ر.س</span></div>
@@ -120,6 +124,14 @@ header{flex-direction:column} .main{flex-direction:column} .left{width:100%;posi
 </div>
 </div>
 </div>
+<div class="modal" id="productsModal"><div class="modalbox big">
+<h3 style="text-align:center;margin:0 0 12px">🛍️ كل المنتجات</h3>
+<input class="searchProd" id="searchProd" placeholder="🔍 ابحث عن منتج... اكتب اسم المنتج" oninput="renderProducts()">
+<div id="lowAlert2" class="lowalert"></div>
+<div class="products" id="products"></div>
+<button class="printall" onclick="printAllBarcodes()">🏷️ طباعة كل الباركودات</button>
+<button class="closebtn" onclick="closeProducts()">❌ إغلاق</button>
+</div></div>
 <div class="modal" id="settingsModal"><div class="modalbox">
 <h3 style="text-align:center;margin:0 0 10px">⚙️ إعدادات المحل - الفاتورة الإلكترونية</h3>
 <label>اسم المحل:</label><input id="setName" placeholder="كاشير عمر الأصبحي">
@@ -173,21 +185,27 @@ let sales=[];
 try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
 function beep(){ try{ let a=new (window.AudioContext||window.webkitAudioContext)(); let o=a.createOscillator(); o.frequency.value=880; o.connect(a.destination); o.start(); setTimeout(()=>o.stop(),120); }catch(e){} }
 function focusBarcode(){ if(!typingPaid && !document.querySelector('.modal.show')){ let el=document.getElementById('barcodeInput'); if(document.activeElement!==document.getElementById('paid')) el.focus(); } }
+function openProducts(){ renderProducts(); document.getElementById('productsModal').classList.add('show'); setTimeout(()=>{ let s=document.getElementById('searchProd'); if(s) s.focus(); },200); }
+function closeProducts(){ document.getElementById('productsModal').classList.remove('show'); setTimeout(focusBarcode,200); }
 function getStockClass(s){ if(s<=0) return 'stock zero'; if(s<=5) return 'stock lowst'; return 'stock ok'; }
 function getStockText(s){ if(s<=0) return '⛔ خلص - 0'; if(s<=5) return '⚠️ قرب يخلص - '+s+' فقط'; return '📦 متوفر: '+s; }
 function vatBreakdown(totalInc){ let vat=totalInc*15/115; let before=totalInc-vat; return {before: before, vat: vat}; }
 function renderProducts(){
+let q=(document.getElementById('searchProd')?document.getElementById('searchProd').value.trim():'').toLowerCase();
 let h=''; let lows=[];
 products.forEach((p,i)=>{
 let st=p.stock==null?0:p.stock;
 if(st>0 && st<=5) lows.push(p.name+' ('+st+')');
 if(st<=0) lows.push(p.name+' (خلص)');
+if(q && !p.name.toLowerCase().includes(q)) return;
 let cls = st<=0 ? 'prod out' : (st<=5 ? 'prod low' : 'prod');
 h+='<div class="'+cls+'" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ر.س</span><br><span class="barcode">📷 '+(p.barcode||'')+'</span><br><span class="'+getStockClass(st)+'">'+getStockText(st)+'</span><br><button class="printbtn" onclick="event.stopPropagation(); printOneBarcode('+i+')">🏷️ طباعة باركود</button></div>';
 });
+if(!h) h='<p style="text-align:center;color:#999;grid-column:1/-1">ما لقيت منتج بهذا الاسم</p>';
 document.getElementById('products').innerHTML=h;
-let alertEl=document.getElementById('lowAlert');
-if(lows.length>0){ alertEl.style.display='block'; alertEl.innerHTML='⚠️ تنبيه مخزون: '+lows.join(' ، '); } else { alertEl.style.display='none'; }
+let alertEl=document.getElementById('lowAlert'); let alertEl2=document.getElementById('lowAlert2');
+let txt='⚠️ تنبيه مخزون: '+lows.join(' ، ');
+if(lows.length>0){ alertEl.style.display='block'; alertEl.innerHTML=txt; alertEl2.style.display='block'; alertEl2.innerHTML=txt; } else { alertEl.style.display='none'; alertEl2.style.display='none'; }
 }
 function printOneBarcode(i){ openBarcodeWindow([products[i]], 'باركود - '+products[i].name); }
 function printAllBarcodes(){ openBarcodeWindow(products, 'كل الباركودات - كاشير عمر'); }
@@ -222,6 +240,7 @@ if(st<=0){ alert('⛔ '+p.name+' خلص من المخزون!'); return; }
 let inCart=cart[p.name]||0;
 if(inCart>=st){ alert('⚠️ ما عندك إلا '+st+' حبة من '+p.name); return; }
 cart[p.name]=(cart[p.name]||0)+1; render();
+closeProducts();
 }
 function render(){
 let html=''; total=0;
@@ -230,7 +249,7 @@ let q=cart[n]; let p=products.find(x=>x.name==n); if(!p) continue;
 let sum=q*p.price; total+=sum;
 html+='<div class="row"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س <button onclick="del(\''+n+'\')">x</button></span></div>';
 }
-document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">امسح الباركود أو اضغط على المنتج</p>';
+document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">امسح الباركود أو اضغط على زر المنتجات</p>';
 let bd=vatBreakdown(total);
 document.getElementById('beforeVat').innerText=bd.before.toFixed(2)+' ر.س';
 document.getElementById('vatAmt').innerText=bd.vat.toFixed(2)+' ر.س';
@@ -244,7 +263,7 @@ let st=parseInt(document.getElementById('newStock').value)||0;
 let bc=document.getElementById('newBarcode').value.trim() || String(Date.now()).slice(-6);
 if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
 products.push({name:n,price:pr,emo:'🛍️',barcode:bc,stock:st}); saveProducts(); renderProducts();
-document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newStock').value=''; document.getElementById('newBarcode').value=''; alert('تم تسجيل '+n+' ✅');
+document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newStock').value=''; document.getElementById('newBarcode').value=''; alert('تم تسجيل '+n+' ✅\nاضغط على زر المنتجات بتشوفه');
 }
 function editProduct(i){
 editIndex=i; let p=products[i];
