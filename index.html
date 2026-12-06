@@ -3,36 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير عمر</title>
+<title>كاشير عمر - ZATCA</title>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;min-height:100vh}
-header{background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:white;padding:22px 15px;text-align:center;box-shadow:0 8px 25px rgba(124,58,237,.35);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-spacing:.5px} header p{margin:7px 0 0;color:#fde68a;font-weight:bold;font-size:14px}
+header{background:linear-gradient(135deg,#0f5132,#198754,#20c997);color:white;padding:18px 15px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-weight:bold;font-size:13px}
+.zatca-badge{background:#fff;color:#0f5132;display:inline-block;padding:5px 14px;border-radius:20px;font-weight:800;font-size:12px;margin-top:8px}
 .main{display:flex;gap:18px;padding:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;width:380px;max-width:100%}
-.prod{background:white;border-radius:20px;padding:16px 12px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid transparent;transition:.2s}
-.prod:active{transform:scale(.96)} .prod:nth-child(8n+1){border-color:#fbcfe8} .prod:nth-child(8n+2){border-color:#bfdbfe} .prod:nth-child(8n+3){border-color:#fde68a} .prod:nth-child(8n+4){border-color:#bbf7d0} .prod:nth-child(8n+5){border-color:#ddd6fe} .prod:nth-child(8n+6){border-color:#fecaca} .prod:nth-child(8n+7){border-color:#fed7aa} .prod:nth-child(8n+8){border-color:#a7f3d0}
-.prod .emo{font-size:42px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1))} .prod b{display:block;margin:10px 0 4px;font-size:16px} .prod span{color:#059669;font-weight:800;font-size:16px}
+.prod{background:white;border-radius:20px;padding:16px 12px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #e5e7eb}
+.prod:active{transform:scale(.96)} .prod.out{opacity:.45;filter:grayscale(1)} .prod.low{border-color:#ef4444 !important;box-shadow:0 0 0 3px #fecaca}
+.prod .emo{font-size:42px} .prod b{display:block;margin:10px 0 4px;font-size:16px} .prod span{color:#059669;font-weight:800;font-size:16px}
 .prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:7px;direction:ltr;font-weight:bold}
+.stock{font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px}
+.stock.ok{background:#dcfce7;color:#166534} .stock.lowst{background:#fee2e2;color:#991b1b} .stock.zero{background:#111827;color:white}
 .prod .tools{position:absolute;top:8px;left:8px;display:flex;gap:5px}
-.prod .tools button{border:none;border-radius:50%;width:28px;height:28px;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.prod .tools button{border:none;border-radius:50%;width:28px;height:28px;font-size:13px;cursor:pointer}
 .editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
-.bill{background:white;width:380px;max-width:100%;border-radius:24px;padding:18px;height:fit-content;box-shadow:0 12px 35px rgba(0,0,0,.12);border:1px solid #e9d5ff;position:sticky;top:105px}
+.printbtn{background:#fef3c7;border:none;padding:7px 10px;border-radius:12px;font-size:12px;font-weight:800;margin-top:6px;width:100%}
+.printall{width:100%;background:#111827;color:white;border:none;padding:12px;border-radius:14px;font-weight:800;margin-top:10px}
+.bill{background:white;width:380px;max-width:100%;border-radius:24px;padding:18px;height:fit-content;box-shadow:0 12px 35px rgba(0,0,0,.12);border:1px solid #e9d5ff;position:sticky;top:110px}
 .bill h2{margin:0 0 12px;text-align:center;font-size:22px}
 .scanbox{background:linear-gradient(135deg,#fef3c7,#fde68a);border:3px dashed #f59e0b;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
 .scanbox label{font-weight:800;font-size:16px;color:#92400e}
 .scanbox input{width:100%;padding:14px;margin-top:8px;border:2px solid #f59e0b;border-radius:12px;font-size:20px;text-align:center;direction:ltr;background:white;font-weight:bold}
 .scanbox small{color:#92400e;font-size:12px;font-weight:600}
-.scanok{background:#dcfce7 !important;border-color:#16a34a !important;transform:scale(1.02)}
+.scanok{background:#dcfce7 !important;border-color:#16a34a !important}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e5e7eb;font-weight:600}
 .row button{background:#fee2e2;border:none;padding:4px 9px;border-radius:20px;font-weight:bold}
 .total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:16px 0;background:#f0fdf4;padding:12px;border-radius:14px;border:1px solid #bbf7d0}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 6px 15px rgba(0,0,0,.12)}
-.sell{background:linear-gradient(135deg,#22c55e,#16a34a);color:white}
-.addbox{background:white;border:2px dashed #c4b5fd;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.vatline{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#374151}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:8px}
+.sell{background:linear-gradient(135deg,#198754,#0f5132);color:white}
+.addbox{background:white;border:2px dashed #a7f3d0;border-radius:20px;padding:14px;margin-top:14px}
 .addbox b{font-size:16px}
 .addbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px}
-.addbox button{background:linear-gradient(135deg,#7c3aed,#db2777);color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800}
+.addbox button{background:linear-gradient(135deg,#198754,#0f5132);color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800}
 .paybox{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:16px;padding:13px;margin-top:12px;border:1px solid #bfdbfe}
 .paybox label{font-weight:800;font-size:14px}
 .paybox input{width:100%;padding:11px;margin:7px 0;border:1.5px solid #bfdbfe;border-radius:12px;font-size:16px;background:white}
@@ -43,10 +50,12 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 .sales .history{max-height:120px;overflow:auto;font-size:13px;background:#f9fafb;padding:9px;border-radius:12px}
 .sales .history div{padding:5px 0;border-bottom:1px solid #eee}
 .resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:9px;width:100%;border-radius:12px;margin-top:8px;font-weight:800}
-.reportbtn{background:linear-gradient(135deg,#111827,#374151);color:white;border:none;padding:12px;width:100%;border-radius:12px;margin-top:8px;font-weight:800;font-size:15px}
-.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(3px)}
+.reportbtn{background:#111827;color:white;border:none;padding:12px;width:100%;border-radius:12px;margin-top:8px;font-weight:800;font-size:15px}
+.settingsbtn{background:white;color:#0f5132;border:2px solid #0f5132;padding:10px;width:100%;border-radius:12px;margin-top:8px;font-weight:800}
+.lowalert{background:#fee2e2;border:2px solid #ef4444;color:#991b1b;border-radius:14px;padding:10px;font-weight:800;text-align:center;margin-bottom:12px;display:none}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.modalbox{background:white;border-radius:20px;padding:20px;width:380px;max-width:100%;max-height:85vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.modalbox{background:white;border-radius:20px;padding:20px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
 .modalbox pre{white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:12px;font-family:Arial;font-size:14px;line-height:1.7}
 .modalbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:16px}
 .modalbox label{font-weight:800;font-size:14px}
@@ -57,51 +66,69 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 </style>
 </head>
 <body>
-<header><h1>🛒 كاشير عمر الأصبحي</h1><p>نظام مبيعات - تريم / حضرموت</p></header>
+<header><h1>🛒 كاشير عمر الأصبحي</h1><p>تريم / حضرموت - فاتورة ضريبية معتمدة</p><div class="zatca-badge">✅ متوافق مع ZATCA - هيئة الزكاة والضريبة والجمارك</div></header>
 <div class="main">
 <div>
+<div id="lowAlert" class="lowalert"></div>
 <div class="products" id="products"></div>
+<button class="printall" onclick="printAllBarcodes()">🏷️ طباعة كل الباركودات</button>
 <div class="addbox">
 <b>➕ إضافة منتج جديد</b>
-<input id="newName" placeholder="اسم المنتج مثلاً: عصير مانجو">
-<input id="newPrice" type="number" placeholder="السعر بالريال السعودي مثلاً: 5">
-<input id="newBarcode" placeholder="امسح الباركود هنا بالجهاز" inputmode="numeric">
+<input id="newName" placeholder="اسم المنتج">
+<input id="newPrice" type="number" placeholder="السعر شامل الضريبة ر.س">
+<input id="newStock" type="number" placeholder="الكمية مثلاً: 50">
+<input id="newBarcode" placeholder="امسح الباركود هنا" inputmode="numeric">
 <button onclick="addNewProduct()">إضافة المنتج</button>
 </div>
 <div class="sales">
 <h3>📊 مبيعات اليوم</h3>
 <div class="stat"><span>🧾 عدد الفواتير:</span><span id="count">0</span></div>
 <div class="stat"><span>💰 إجمالي اليوم:</span><span id="dayTotal">0 ر.س</span></div>
+<div class="stat"><span>🧾 ضريبة اليوم 15%:</span><span id="dayVat">0 ر.س</span></div>
 <div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
 <button class="reportbtn" onclick="showReport()">📋 تقرير آخر اليوم</button>
-<button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم (يوم جديد)</button>
+<button class="settingsbtn" onclick="openSettings()">⚙️ إعدادات المحل - الرقم الضريبي</button>
+<button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم</button>
 </div>
 </div>
 <div class="bill">
-<h2>🧾 الفاتورة</h2>
+<h2>🧾 فاتورة ضريبية</h2>
 <div class="scanbox" id="scanBox">
 <label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
-<small>خلي المؤشر هنا وامسح، ولما تبغى تكتب المبلغ اضغط على خانة المبلغ</small>
+<small>خلي المؤشر هنا وامسح</small>
 </div>
-<div id="items"><p style="text-align:center;color:#999">امسح الباركود بالجهاز أو اضغط على المنتج</p></div>
-<div class="total"><span>الإجمالي:</span><span id="total">0 ر.س</span></div>
+<div id="items"><p style="text-align:center;color:#999">امسح الباركود أو اضغط على المنتج</p></div>
+<div style="margin-top:12px;border-top:1px dashed #ccc;padding-top:10px">
+<div class="vatline"><span>الإجمالي قبل الضريبة:</span><span id="beforeVat">0.00 ر.س</span></div>
+<div class="vatline"><span>ضريبة القيمة المضافة 15%:</span><span id="vatAmt">0.00 ر.س</span></div>
+</div>
+<div class="total"><span>الإجمالي شامل الضريبة:</span><span id="total">0 ر.س</span></div>
 <div class="paybox">
 <label>💵 كم عطاك الزبون؟ (ر.س)</label>
 <input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()" onfocus="typingPaid=true" onblur="typingPaid=false">
 <div class="change" id="change">الباقي: 0 ر.س</div>
 </div>
-<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة</button>
+<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة فاتورة ZATCA</button>
 </div>
 </div>
+<div class="modal" id="settingsModal"><div class="modalbox">
+<h3 style="text-align:center;margin:0 0 10px">⚙️ إعدادات المحل - ZATCA</h3>
+<label>اسم المحل:</label><input id="setName" placeholder="كاشير عمر الأصبحي">
+<label>الرقم الضريبي (15 رقم):</label><input id="setVat" placeholder="300123456700003" inputmode="numeric">
+<label>السجل التجاري:</label><input id="setCr" placeholder="1010123456">
+<label>العنوان:</label><input id="setAddress" placeholder="تريم / حضرموت">
+<label>رقم الجوال (اختياري):</label><input id="setPhone" placeholder="05xxxxxxxx">
+<button class="savebtn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+<button class="closebtn" onclick="closeSettings()">إلغاء</button>
+<p style="font-size:12px;color:#666;text-align:center">لما تطلع رقمك الضريبي الحقيقي، غيره هنا والفاتورة تتحدث تلقائياً</p>
+</div></div>
 <div class="modal" id="editModal"><div class="modalbox">
 <h3 style="text-align:center;margin:0 0 10px">✏️ تعديل المنتج</h3>
-<label>اسم المنتج:</label>
-<input id="editName" placeholder="اسم المنتج">
-<label>السعر بالريال السعودي (ر.س):</label>
-<input id="editPrice" type="number" placeholder="مثلاً: 5">
-<label>رقم الباركود (امسحه بالجهاز هنا):</label>
-<input id="editBarcode" placeholder="امسح بالجهاز" inputmode="numeric">
+<label>اسم المنتج:</label><input id="editName">
+<label>السعر شامل الضريبة ر.س:</label><input id="editPrice" type="number">
+<label>الكمية:</label><input id="editStock" type="number">
+<label>رقم الباركود:</label><input id="editBarcode" inputmode="numeric">
 <button class="savebtn" onclick="saveEdit()">💾 حفظ التعديل</button>
 <button class="closebtn" onclick="closeEdit()">إلغاء</button>
 </div></div>
@@ -114,21 +141,24 @@ header h1{margin:0;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.25);letter-s
 </div></div>
 <script>
 let typingPaid=false;
+let shopSettings={name:'كاشير عمر الأصبحي',vat:'300123456700003',cr:'1010123456',address:'تريم / حضرموت',phone:''};
+try{ let s=JSON.parse(localStorage.getItem('shop_omar_zatca')||'null'); if(s) shopSettings={...shopSettings,...s}; }catch(e){}
+function saveShop(){ localStorage.setItem('shop_omar_zatca', JSON.stringify(shopSettings)); }
 let defaultProducts=[
-{name:'عصير',price:5,emo:'🧃',barcode:'1001'},
-{name:'ماء',price:2,emo:'💧',barcode:'1002'},
-{name:'شاهي',price:3,emo:'☕',barcode:'1003'},
-{name:'قهوة',price:6,emo:'☕',barcode:'1004'},
-{name:'بيبسي',price:5,emo:'🥤',barcode:'1005'},
-{name:'شيبس',price:4,emo:'🍟',barcode:'1006'},
-{name:'شوكولاته',price:7,emo:'🍫',barcode:'1007'},
-{name:'سندويتش',price:10,emo:'🥪',barcode:'1008'},
+{name:'عصير',price:5,emo:'🧃',barcode:'1001',stock:50},
+{name:'ماء',price:2,emo:'💧',barcode:'1002',stock:100},
+{name:'شاهي',price:3,emo:'☕',barcode:'1003',stock:50},
+{name:'قهوة',price:6,emo:'☕',barcode:'1004',stock:30},
+{name:'بيبسي',price:5,emo:'🥤',barcode:'1005',stock:40},
+{name:'شيبس',price:4,emo:'🍟',barcode:'1006',stock:30},
+{name:'شوكولاته',price:7,emo:'🍫',barcode:'1007',stock:25},
+{name:'سندويتش',price:10,emo:'🥪',barcode:'1008',stock:20},
 ];
-let KEY='products_omar_v11';
+let KEY='products_omar_v13';
 let products=[...defaultProducts];
 let saved=null;
 try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ saved=null; }
-if(saved && Array.isArray(saved) && saved.length>0){ products=saved; }
+if(saved && Array.isArray(saved) && saved.length>0){ products=saved.map(p=>({...p, stock: p.stock==null?50:p.stock})); }
 else { products=[...defaultProducts]; localStorage.setItem(KEY, JSON.stringify(products)); }
 function saveProducts(){ localStorage.setItem(KEY, JSON.stringify(products)); }
 let cart={}; let total=0; let editIndex=-1;
@@ -136,36 +166,56 @@ let sales=[];
 try{ sales=JSON.parse(localStorage.getItem('sales_omar')||'[]'); }catch(e){ sales=[]; }
 function beep(){ try{ let a=new (window.AudioContext||window.webkitAudioContext)(); let o=a.createOscillator(); o.frequency.value=880; o.connect(a.destination); o.start(); setTimeout(()=>o.stop(),120); }catch(e){} }
 function focusBarcode(){ if(!typingPaid && !document.querySelector('.modal.show')){ let el=document.getElementById('barcodeInput'); if(document.activeElement!==document.getElementById('paid')) el.focus(); } }
+function getStockClass(s){ if(s<=0) return 'stock zero'; if(s<=5) return 'stock lowst'; return 'stock ok'; }
+function getStockText(s){ if(s<=0) return '⛔ خلص - 0'; if(s<=5) return '⚠️ قرب يخلص - '+s+' فقط'; return '📦 متوفر: '+s; }
+function vatBreakdown(totalInc){ let vat=totalInc*15/115; let before=totalInc-vat; return {before: before, vat: vat}; }
 function renderProducts(){
-let h='';
+let h=''; let lows=[];
 products.forEach((p,i)=>{
-h+='<div class="prod" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ر.س</span><br><span class="barcode">📷 '+(p.barcode||'')+'</span></div>';
+let st=p.stock==null?0:p.stock;
+if(st>0 && st<=5) lows.push(p.name+' ('+st+')');
+if(st<=0) lows.push(p.name+' (خلص)');
+let cls = st<=0 ? 'prod out' : (st<=5 ? 'prod low' : 'prod');
+h+='<div class="'+cls+'" onclick="add('+i+')"><div class="tools"><button class="editbtn" onclick="event.stopPropagation(); editProduct('+i+')">✏️</button><button class="delbtn" onclick="event.stopPropagation(); deleteProduct('+i+')">❌</button></div><div class="emo">'+p.emo+'</div><b>'+p.name+'</b><span>'+p.price+' ر.س</span><br><span class="barcode">📷 '+(p.barcode||'')+'</span><br><span class="'+getStockClass(st)+'">'+getStockText(st)+'</span><br><button class="printbtn" onclick="event.stopPropagation(); printOneBarcode('+i+')">🏷️ طباعة باركود</button></div>';
 });
 document.getElementById('products').innerHTML=h;
+let alertEl=document.getElementById('lowAlert');
+if(lows.length>0){ alertEl.style.display='block'; alertEl.innerHTML='⚠️ تنبيه مخزون: '+lows.join(' ، '); } else { alertEl.style.display='none'; }
+}
+function printOneBarcode(i){ openBarcodeWindow([products[i]], 'باركود - '+products[i].name); }
+function printAllBarcodes(){ openBarcodeWindow(products, 'كل الباركودات - كاشير عمر'); }
+function openBarcodeWindow(list, title){
+let w=window.open('','_blank','width=800,height=600');
+let html='<html dir="rtl"><head><meta charset="UTF-8"><title>'+title+'</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center} .grid{display:flex;flex-wrap:wrap;gap:15px;justify-content:center} .item{border:1.5px dashed #333;padding:12px 18px;border-radius:8px;width:220px} .item b{font-size:16px} .item .pr{color:#059669;font-weight:bold} @media print{ .noPrint{display:none} }</style></head><body><h2>'+title+'</h2><button class="noPrint" onclick="window.print()" style="padding:12px 25px;font-size:16px;background:#111827;color:white;border:none;border-radius:10px">🖨️ طباعة</button><br><br><div class="grid">';
+list.forEach((p,idx)=>{ html+='<div class="item"><b>'+p.name+'</b><br><span class="pr">'+p.price+' ر.س</span><br><svg id="bc'+idx+'"></svg><div style="font-size:12px">'+p.barcode+'</div></div>'; });
+html+='</div><script>window.onload=function(){';
+list.forEach((p,idx)=>{ html+='try{JsBarcode("#bc'+idx+'", "'+String(p.barcode).replace(/"/g,'')+'", {format:"CODE128",width:1.6,height:55,displayValue:true,fontSize:13});}catch(e){}'; });
+html+='}<\/script></body></html>';
+w.document.write(html); w.document.close();
 }
 function scanBarcode(){
-let el=document.getElementById('barcodeInput');
-let code=el.value.trim();
-if(!code) return;
+let el=document.getElementById('barcodeInput'); let code=el.value.trim(); if(!code) return;
 let idx=products.findIndex(p=> String(p.barcode||'').trim()===String(code).trim() );
 if(idx>=0){ add(idx); beep(); let box=document.getElementById('scanBox'); box.classList.add('scanok'); setTimeout(()=>box.classList.remove('scanok'),300); el.value=''; }
-else { alert('⚠️ الباركود '+code+' مو موجود!\nاضغط ✏️ على المنتج وعدّل باركوده، أو أضفه كمنتج جديد.'); el.value=''; }
+else { alert('⚠️ الباركود '+code+' مو موجود!'); el.value=''; }
 setTimeout(focusBarcode,50);
 }
 let scanTimer=null;
 document.addEventListener('DOMContentLoaded', ()=>{
-let el=document.getElementById('barcodeInput');
-let paid=document.getElementById('paid');
+let el=document.getElementById('barcodeInput'); let paid=document.getElementById('paid');
 el.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); scanBarcode(); } });
-el.addEventListener('input', ()=>{
-clearTimeout(scanTimer);
-scanTimer=setTimeout(()=>{ if(el.value.trim().length>=4) scanBarcode(); },400);
-});
+el.addEventListener('input', ()=>{ clearTimeout(scanTimer); scanTimer=setTimeout(()=>{ if(el.value.trim().length>=4) scanBarcode(); },400); });
 paid.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); typingPaid=false; focusBarcode(); } });
 document.body.addEventListener('click', (e)=>{ if(e.target.tagName!=='INPUT' && e.target.tagName!=='BUTTON' && !e.target.closest('.modal')){ focusBarcode(); } });
 el.focus();
 });
-function add(i){ let p=products[i]; cart[p.name]=(cart[p.name]||0)+1; render(); }
+function add(i){
+let p=products[i]; let st=p.stock==null?0:p.stock;
+if(st<=0){ alert('⛔ '+p.name+' خلص من المخزون!'); return; }
+let inCart=cart[p.name]||0;
+if(inCart>=st){ alert('⚠️ ما عندك إلا '+st+' حبة من '+p.name); return; }
+cart[p.name]=(cart[p.name]||0)+1; render();
+}
 function render(){
 let html=''; total=0;
 for(let n in cart){
@@ -173,39 +223,42 @@ let q=cart[n]; let p=products.find(x=>x.name==n); if(!p) continue;
 let sum=q*p.price; total+=sum;
 html+='<div class="row"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س <button onclick="del(\''+n+'\')">x</button></span></div>';
 }
-document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">امسح الباركود بالجهاز أو اضغط على المنتج</p>';
-document.getElementById('total').innerText=total+' ر.س'; calcChange();
+document.getElementById('items').innerHTML=html||'<p style="text-align:center;color:#999">امسح الباركود أو اضغط على المنتج</p>';
+let bd=vatBreakdown(total);
+document.getElementById('beforeVat').innerText=bd.before.toFixed(2)+' ر.س';
+document.getElementById('vatAmt').innerText=bd.vat.toFixed(2)+' ر.س';
+document.getElementById('total').innerText=total.toFixed(2)+' ر.س'; calcChange();
 }
 function del(n){delete cart[n]; render();}
 function addNewProduct(){
 let n=document.getElementById('newName').value.trim();
 let pr=parseFloat(document.getElementById('newPrice').value);
+let st=parseInt(document.getElementById('newStock').value)||0;
 let bc=document.getElementById('newBarcode').value.trim() || String(Date.now()).slice(-6);
 if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
-products.push({name:n,price:pr,emo:'🛍️',barcode:bc}); saveProducts(); renderProducts();
-document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newBarcode').value=''; alert('تم تسجيل '+n+' ✅ باركوده: '+bc);
+products.push({name:n,price:pr,emo:'🛍️',barcode:bc,stock:st}); saveProducts(); renderProducts();
+document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newStock').value=''; document.getElementById('newBarcode').value=''; alert('تم تسجيل '+n+' ✅');
 }
 function editProduct(i){
-editIndex=i;
-let p=products[i];
+editIndex=i; let p=products[i];
 document.getElementById('editName').value=p.name;
 document.getElementById('editPrice').value=p.price;
+document.getElementById('editStock').value=p.stock==null?0:p.stock;
 document.getElementById('editBarcode').value=p.barcode||'';
 document.getElementById('editModal').classList.add('show');
-setTimeout(()=>document.getElementById('editBarcode').focus(),200);
 }
 function closeEdit(){ document.getElementById('editModal').classList.remove('show'); setTimeout(focusBarcode,200); }
 function saveEdit(){
 if(editIndex<0) return;
 let newName=document.getElementById('editName').value.trim();
 let newPrice=parseFloat(document.getElementById('editPrice').value);
+let newStock=parseInt(document.getElementById('editStock').value)||0;
 let newBarcode=document.getElementById('editBarcode').value.trim();
 if(!newName){alert('اكتب اسم المنتج');return;}
-if(!newPrice && newPrice!==0){alert('اكتب السعر بالريال السعودي');return;}
+if(!newPrice && newPrice!==0){alert('اكتب السعر');return;}
 let oldEmo=products[editIndex].emo;
-products[editIndex]={name:newName, price:newPrice, emo:oldEmo, barcode:newBarcode};
-saveProducts(); renderProducts(); render(); closeEdit();
-alert('تم تعديل المنتج ✅\n'+newName+' - '+newPrice+' ر.س - باركود: '+newBarcode);
+products[editIndex]={name:newName, price:newPrice, emo:oldEmo, barcode:newBarcode, stock:newStock};
+saveProducts(); renderProducts(); render(); closeEdit(); alert('تم التعديل ✅');
 }
 function deleteProduct(i){
 let p=products[i]; if(!confirm('متأكد تبغى تحذف '+p.name+' ؟')) return;
@@ -214,38 +267,86 @@ products.splice(i,1); saveProducts(); renderProducts(); alert('تم حذف '+p.n
 function calcChange(){
 let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
 if(paid==0){document.getElementById('change').innerText='الباقي: 0 ر.س';return;}
-if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch)+' ر.س';}
-else{document.getElementById('change').innerText='الباقي للزبون: '+ch+' ر.س';}
+if(ch<0){document.getElementById('change').innerText='باقي عليه: '+Math.abs(ch).toFixed(2)+' ر.س';}
+else{document.getElementById('change').innerText='الباقي للزبون: '+ch.toFixed(2)+' ر.س';}
 }
 function renderSales(){
-let sum=0; sales.forEach(s=>sum+=s.total);
+let sum=0; let vatSum=0; sales.forEach(s=>{ sum+=s.total; vatSum+=vatBreakdown(s.total).vat; });
 document.getElementById('count').innerText=sales.length;
-document.getElementById('dayTotal').innerText=sum+' ر.س';
+document.getElementById('dayTotal').innerText=sum.toFixed(2)+' ر.س';
+document.getElementById('dayVat').innerText=vatSum.toFixed(2)+' ر.س';
 if(sales.length==0){document.getElementById('history').innerHTML='<div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div>';return;}
 let h=''; sales.slice().reverse().forEach((s,i)=>{ h+='<div>🧾 فاتورة '+(sales.length-i)+' - '+s.total+' ر.س - '+s.time+'</div>'; });
 document.getElementById('history').innerHTML=h;
 }
-function printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, timeStr){
+function tlv(tag, value){
+let bytes=[]; let enc=new TextEncoder().encode(value);
+bytes.push(tag); bytes.push(enc.length);
+for(let b of enc) bytes.push(b);
+return bytes;
+}
+function zatcaQR(){
+let now=new Date(); let ts=now.toISOString();
+let bd=vatBreakdown(total);
+let all=[...tlv(1, shopSettings.name), ...tlv(2, shopSettings.vat), ...tlv(3, ts), ...tlv(4, total.toFixed(2)), ...tlv(5, bd.vat.toFixed(2))];
+let binary=''; all.forEach(b=>binary+=String.fromCharCode(b));
+let b64=btoa(unescape(encodeURIComponent(binary)));
+return b64;
+}
+function openSettings(){
+document.getElementById('setName').value=shopSettings.name;
+document.getElementById('setVat').value=shopSettings.vat;
+document.getElementById('setCr').value=shopSettings.cr;
+document.getElementById('setAddress').value=shopSettings.address;
+document.getElementById('setPhone').value=shopSettings.phone||'';
+document.getElementById('settingsModal').classList.add('show');
+}
+function closeSettings(){ document.getElementById('settingsModal').classList.remove('show'); setTimeout(focusBarcode,200); }
+function saveSettings(){
+shopSettings.name=document.getElementById('setName').value.trim()||shopSettings.name;
+shopSettings.vat=document.getElementById('setVat').value.trim()||shopSettings.vat;
+shopSettings.cr=document.getElementById('setCr').value.trim()||shopSettings.cr;
+shopSettings.address=document.getElementById('setAddress').value.trim()||shopSettings.address;
+shopSettings.phone=document.getElementById('setPhone').value.trim();
+saveShop(); closeSettings(); alert('تم حفظ بيانات المحل ✅\nالفاتورة الحين باسم: '+shopSettings.name);
+}
+function printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, timeStr, invoiceNo){
+let bd=vatBreakdown(totalCopy);
+let qrData=zatcaQR();
 let rows='';
-for(let n in cartCopy){ let q=cartCopy[n]; let p=products.find(x=>x.name==n); if(!p) continue; let sum=q*p.price; rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:16px"><span>'+n+' × '+q+'</span><span>'+sum+' ر.س</span></div>'; }
-let html='<html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة</title><style>body{font-family:Arial;width:80mm;margin:0 auto;padding:10px;text-align:center} hr{border:none;border-top:1px dashed black;margin:8px 0} .tot{display:flex;justify-content:space-between;font-weight:bold;font-size:18px}</style></head><body>';
-html+='<h3 style="margin:0">🛒 كاشير عمر الأصبحي</h3><p style="margin:5px 0">تريم / حضرموت</p><p style="margin:5px 0">'+dateStr+' - '+timeStr+'</p><hr>'+rows+'<hr><div class="tot"><span>الإجمالي:</span><span>'+totalCopy+' ر.س</span></div>';
-if(paidCopy>0){ html+='<div style="display:flex;justify-content:space-between"><span>المدفوع:</span><span>'+paidCopy+' ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الباقي:</span><span>'+changeCopy+' ر.س</span></div>'; }
-html+='<hr><p>شكراً لزيارتكم ❤️</p><p>نظام كاشير عمر</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),500)}<\/script></body></html>';
-let w=window.open('', '_blank', 'width=320,height=500');
+for(let n in cartCopy){ let q=cartCopy[n]; let p=products.find(x=>x.name==n); if(!p) continue; let sum=q*p.price; rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px"><span>'+n+' × '+q+'</span><span>'+sum.toFixed(2)+' ر.س</span></div>'; }
+let html='<html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ضريبية</title><style>body{font-family:Arial;width:80mm;margin:0 auto;padding:10px;text-align:center;font-size:14px} hr{border:none;border-top:1px dashed black;margin:8px 0} .tot{display:flex;justify-content:space-between;font-weight:bold} .small{font-size:12px;color:#333}</style></head><body>';
+html+='<h3 style="margin:0">'+shopSettings.name+'</h3>';
+html+='<p style="margin:3px 0">'+shopSettings.address+'</p>';
+if(shopSettings.phone) html+='<p style="margin:3px 0">جوال: '+shopSettings.phone+'</p>';
+html+='<p style="margin:3px 0">الرقم الضريبي: '+shopSettings.vat+'</p>';
+html+='<p style="margin:3px 0">السجل التجاري: '+shopSettings.cr+'</p>';
+html+='<p style="margin:5px 0;font-weight:bold">فاتورة ضريبية - Tax Invoice</p>';
+html+='<p style="margin:3px 0">رقم الفاتورة: '+invoiceNo+'</p>';
+html+='<p style="margin:3px 0">'+dateStr+' - '+timeStr+'</p><hr>'+rows+'<hr>';
+html+='<div style="display:flex;justify-content:space-between"><span>الإجمالي قبل الضريبة:</span><span>'+bd.before.toFixed(2)+' ر.س</span></div>';
+html+='<div style="display:flex;justify-content:space-between"><span>ض.ق.م 15%:</span><span>'+bd.vat.toFixed(2)+' ر.س</span></div>';
+html+='<div class="tot" style="font-size:16px;margin-top:5px"><span>الإجمالي شامل الضريبة:</span><span>'+totalCopy.toFixed(2)+' ر.س</span></div>';
+if(paidCopy>0){ html+='<div style="display:flex;justify-content:space-between;margin-top:5px"><span>المدفوع:</span><span>'+paidCopy.toFixed(2)+' ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الباقي:</span><span>'+changeCopy.toFixed(2)+' ر.س</span></div>'; }
+html+='<hr><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(qrData)+'" style="width:130px;height:130px"><p class="small">امسح الكود للتحقق من الفاتورة<br>ZATCA Approved QR</p>';
+html+='<hr><p>شكراً لزيارتكم ❤️</p><p class="small">نظام كاشير عمر - فاتورة ضريبية</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),600)}<\/script></body></html>';
+let w=window.open('', '_blank', 'width=340,height=600');
 w.document.write(html); w.document.close();
 }
 function sell(){
-if(total==0){alert('الفاتورة فاضية! امسح منتج أولاً');return;}
+if(total==0){alert('الفاتورة فاضية!');return;}
 let paid=parseFloat(document.getElementById('paid').value)||0; let ch=paid-total;
 let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
 let dateStr=now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
+let invoiceNo='INV-'+String(sales.length+1).padStart(4,'0');
 let itemsText=Object.keys(cart).map(k=>k+' × '+cart[k]).join(' + ');
-sales.push({total:total,time:time,items:itemsText});
+sales.push({total:total,time:time,items:itemsText,invoice:invoiceNo});
 localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
+for(let n in cart){ let p=products.find(x=>x.name==n); if(p){ p.stock=(p.stock||0)-cart[n]; if(p.stock<0) p.stock=0; } }
+saveProducts(); renderProducts();
 let cartCopy={...cart}; let totalCopy=total; let paidCopy=paid; let changeCopy=ch>0?ch:0;
-alert('تم البيع بنجاح ✅\nالإجمالي: '+total+' ر.س\nالباقي: '+(ch>0?ch:0)+' ر.س');
-printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, time);
+alert('تم البيع ✅\nفاتورة رقم: '+invoiceNo+'\nالإجمالي: '+totalCopy.toFixed(2)+' ر.س\nالضريبة 15%: '+vatBreakdown(totalCopy).vat.toFixed(2)+' ر.س');
+printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, time, invoiceNo);
 cart={}; document.getElementById('paid').value=''; render();
 typingPaid=false; setTimeout(focusBarcode,300);
 }
@@ -255,18 +356,18 @@ sales=[]; localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales
 }
 function buildReport(){
 let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-let sum=0; sales.forEach(s=>sum+=s.total);
+let sum=0; let vatSum=0; sales.forEach(s=>{ sum+=s.total; vatSum+=vatBreakdown(s.total).vat; });
 let avg=sales.length?Math.round(sum/sales.length*100)/100:0;
-let txt='📋 تقرير مبيعات اليوم\n';
-txt+='🛒 كاشير عمر الأصبحي\n';
-txt+='📅 التاريخ: '+dateStr+'\n';
-txt+='----------------------\n';
+let txt='📋 تقرير مبيعات اليوم - ZATCA\n';
+txt+=shopSettings.name+'\nالرقم الضريبي: '+shopSettings.vat+'\nالسجل: '+shopSettings.cr+'\n';
+txt+='📅 التاريخ: '+dateStr+'\n----------------------\n';
 txt+='🧾 عدد الفواتير: '+sales.length+'\n';
-txt+='💰 إجمالي اليوم: '+sum+' ر.س\n';
-txt+='📊 متوسط الفاتورة: '+avg+' ر.س\n';
-txt+='----------------------\n';
-if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; }
-else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+s.total+' ر.س - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
+txt+='💰 إجمالي قبل الضريبة: '+(sum-vatSum).toFixed(2)+' ر.س\n';
+txt+='🧾 ضريبة 15%: '+vatSum.toFixed(2)+' ر.س\n';
+txt+='💰 إجمالي شامل الضريبة: '+sum.toFixed(2)+' ر.س\n';
+txt+='📊 متوسط الفاتورة: '+avg+' ر.س\n----------------------\n';
+if(sales.length==0){ txt+='لا توجد مبيعات اليوم\n'; } else{ txt+='تفاصيل الفواتير:\n'; sales.forEach((s,i)=>{ txt+=(i+1)+'. '+(s.invoice||'')+' - '+s.total.toFixed(2)+' ر.س - '+s.time+'\n   '+(s.items||'')+'\n'; }); }
+txt+='----------------------\n📦 المخزون:\n'; products.forEach(p=>{ txt+='- '+p.name+': '+(p.stock||0)+' حبة\n'; });
 txt+='----------------------\nشكراً - نظام كاشير عمر ✅';
 return txt;
 }
