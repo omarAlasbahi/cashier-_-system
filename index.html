@@ -3,56 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير عمر - فاتورة إلكترونية</title>
+<title>كاشير عمر - فاتورة بيع</title>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#f3f0ff;min-height:100vh}
-header{background:linear-gradient(135deg,#0f5132,#198754,#20c997);color:white;padding:18px 15px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.25);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-weight:bold;font-size:13px}
-.zatca-badge{background:#fff;color:#0f5132;display:inline-block;padding:5px 14px;border-radius:20px;font-weight:800;font-size:12px;margin-top:8px}
-.main{display:flex;gap:18px;padding:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;width:380px;max-width:100%}
-.prod{background:white;border-radius:20px;padding:16px 12px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #e5e7eb}
-.prod:active{transform:scale(.96)} .prod.out{opacity:.45;filter:grayscale(1)} .prod.low{border-color:#ef4444 !important;box-shadow:0 0 0 3px #fecaca}
-.prod .emo{font-size:42px} .prod b{display:block;margin:10px 0 4px;font-size:16px} .prod span{color:#059669;font-weight:800;font-size:16px}
-.prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:7px;direction:ltr;font-weight:bold}
-.stock{font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px}
+header{background:linear-gradient(135deg,#0f5132,#198754,#20c997);color:white;padding:14px 15px;text-align:center;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:22px} header p{margin:3px 0 0;color:#d1e7dd;font-size:12px}
+.zatca-badge{background:#fff;color:#0f5132;padding:5px 12px;border-radius:20px;font-weight:800;font-size:11px;white-space:nowrap}
+.main{display:flex;flex-direction:row;gap:16px;padding:16px;align-items:flex-start;max-width:1400px;margin:0 auto}
+.right{flex:1;min-width:0}
+.left{width:380px;flex-shrink:0;position:sticky;top:75px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prod{background:white;border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #e5e7eb}
+.prod:active{transform:scale(.96)} .prod.out{opacity:.45;filter:grayscale(1)} .prod.low{border-color:#ef4444 !important}
+.prod .emo{font-size:36px} .prod b{display:block;margin:8px 0 3px;font-size:15px} .prod span{color:#059669;font-weight:800;font-size:15px}
+.prod .barcode{font-size:11px;color:#6b7280;background:#f3f4f6;padding:3px 7px;border-radius:20px;display:inline-block;margin-top:6px;direction:ltr;font-weight:bold}
+.stock{font-size:12px;font-weight:800;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:5px}
 .stock.ok{background:#dcfce7;color:#166534} .stock.lowst{background:#fee2e2;color:#991b1b} .stock.zero{background:#111827;color:white}
-.prod .tools{position:absolute;top:8px;left:8px;display:flex;gap:5px}
-.prod .tools button{border:none;border-radius:50%;width:28px;height:28px;font-size:13px;cursor:pointer}
+.prod .tools{position:absolute;top:6px;left:6px;display:flex;gap:4px}
+.prod .tools button{border:none;border-radius:50%;width:26px;height:26px;font-size:12px;cursor:pointer}
 .editbtn{background:#dbeafe} .delbtn{background:#fee2e2}
-.printbtn{background:#fef3c7;border:none;padding:7px 10px;border-radius:12px;font-size:12px;font-weight:800;margin-top:6px;width:100%}
-.printall{width:100%;background:#111827;color:white;border:none;padding:12px;border-radius:14px;font-weight:800;margin-top:10px}
-.bill{background:white;width:380px;max-width:100%;border-radius:24px;padding:18px;height:fit-content;box-shadow:0 12px 35px rgba(0,0,0,.12);border:1px solid #e9d5ff;position:sticky;top:110px}
-.bill h2{margin:0 0 12px;text-align:center;font-size:22px}
-.scanbox{background:linear-gradient(135deg,#fef3c7,#fde68a);border:3px dashed #f59e0b;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
-.scanbox label{font-weight:800;font-size:16px;color:#92400e}
-.scanbox input{width:100%;padding:14px;margin-top:8px;border:2px solid #f59e0b;border-radius:12px;font-size:20px;text-align:center;direction:ltr;background:white;font-weight:bold}
-.scanbox small{color:#92400e;font-size:12px;font-weight:600}
+.printbtn{background:#fef3c7;border:none;padding:6px 8px;border-radius:10px;font-size:11px;font-weight:800;margin-top:5px;width:100%}
+.bottom-row{display:flex;gap:14px;margin-top:14px}
+.addbox{flex:1;background:white;border:2px dashed #a7f3d0;border-radius:18px;padding:13px}
+.addbox b{font-size:15px} .addbox input{width:100%;padding:10px;margin:5px 0;border:1.5px solid #e5e7eb;border-radius:11px;font-size:14px}
+.addbox button{background:linear-gradient(135deg,#198754,#0f5132);color:white;border:none;padding:11px;width:100%;border-radius:11px;font-weight:800}
+.sales{flex:1;background:white;border-radius:18px;padding:13px;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #bbf7d0}
+.sales h3{margin:0 0 8px;text-align:center;color:#166534;font-size:16px}
+.sales .stat{display:flex;justify-content:space-between;font-weight:800;padding:4px 0;font-size:14px}
+.sales .history{max-height:90px;overflow:auto;font-size:12px;background:#f9fafb;padding:8px;border-radius:10px}
+.printall{width:100%;background:#111827;color:white;border:none;padding:11px;border-radius:12px;font-weight:800;margin-top:10px}
+.bill{background:white;border-radius:22px;padding:16px;box-shadow:0 12px 35px rgba(0,0,0,.12);border:1px solid #e9d5ff}
+.bill h2{margin:0 0 10px;text-align:center;font-size:20px}
+.scanbox{background:linear-gradient(135deg,#fef3c7,#fde68a);border:3px dashed #f59e0b;border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}
+.scanbox label{font-weight:800;font-size:14px;color:#92400e}
+.scanbox input{width:100%;padding:12px;margin-top:7px;border:2px solid #f59e0b;border-radius:11px;font-size:18px;text-align:center;direction:ltr;background:white;font-weight:bold}
+.scanbox small{color:#92400e;font-size:11px;font-weight:600}
 .scanok{background:#dcfce7 !important;border-color:#16a34a !important}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e5e7eb;font-weight:600}
-.row button{background:#fee2e2;border:none;padding:4px 9px;border-radius:20px;font-weight:bold}
-.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:16px 0;background:#f0fdf4;padding:12px;border-radius:14px;border:1px solid #bbf7d0}
-.vatline{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#374151}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:8px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-weight:600;font-size:14px}
+.row button{background:#fee2e2;border:none;padding:3px 8px;border-radius:20px;font-weight:bold}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin:12px 0;background:#f0fdf4;padding:10px;border-radius:12px;border:1px solid #bbf7d0}
+.vatline{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#374151}
+.btn{width:100%;padding:13px;border:none;border-radius:13px;font-size:16px;font-weight:800;cursor:pointer;margin-top:7px}
 .sell{background:linear-gradient(135deg,#198754,#0f5132);color:white}
-.addbox{background:white;border:2px dashed #a7f3d0;border-radius:20px;padding:14px;margin-top:14px}
-.addbox b{font-size:16px}
-.addbox input{width:100%;padding:11px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px}
-.addbox button{background:linear-gradient(135deg,#198754,#0f5132);color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800}
-.paybox{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:16px;padding:13px;margin-top:12px;border:1px solid #bfdbfe}
-.paybox label{font-weight:800;font-size:14px}
-.paybox input{width:100%;padding:11px;margin:7px 0;border:1.5px solid #bfdbfe;border-radius:12px;font-size:16px;background:white}
-.change{font-size:18px;font-weight:800;color:#059669;text-align:center;margin-top:5px}
-.sales{background:white;border-radius:20px;padding:14px;margin-top:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);border:2px solid #bbf7d0}
-.sales h3{margin:0 0 10px;text-align:center;color:#166534;font-size:18px}
-.sales .stat{display:flex;justify-content:space-between;font-weight:800;padding:6px 0}
-.sales .history{max-height:120px;overflow:auto;font-size:13px;background:#f9fafb;padding:9px;border-radius:12px}
-.sales .history div{padding:5px 0;border-bottom:1px solid #eee}
-.resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:9px;width:100%;border-radius:12px;margin-top:8px;font-weight:800}
-.reportbtn{background:#111827;color:white;border:none;padding:12px;width:100%;border-radius:12px;margin-top:8px;font-weight:800;font-size:15px}
-.settingsbtn{background:white;color:#0f5132;border:2px solid #0f5132;padding:10px;width:100%;border-radius:12px;margin-top:8px;font-weight:800}
-.lowalert{background:#fee2e2;border:2px solid #ef4444;color:#991b1b;border-radius:14px;padding:10px;font-weight:800;text-align:center;margin-bottom:12px;display:none}
+.paybox{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:14px;padding:11px;margin-top:10px;border:1px solid #bfdbfe}
+.paybox label{font-weight:800;font-size:13px}
+.paybox input{width:100%;padding:10px;margin:6px 0;border:1.5px solid #bfdbfe;border-radius:11px;font-size:15px;background:white}
+.change{font-size:16px;font-weight:800;color:#059669;text-align:center;margin-top:4px}
+.resetbtn{background:#fee2e2;color:#991b1b;border:none;padding:8px;width:100%;border-radius:11px;margin-top:7px;font-weight:800}
+.reportbtn{background:#111827;color:white;border:none;padding:11px;width:100%;border-radius:11px;margin-top:7px;font-weight:800;font-size:14px}
+.settingsbtn{background:white;color:#0f5132;border:2px solid #0f5132;padding:9px;width:100%;border-radius:11px;margin-top:7px;font-weight:800}
+.lowalert{background:#fee2e2;border:2px solid #ef4444;color:#991b1b;border-radius:12px;padding:9px;font-weight:800;text-align:center;margin-bottom:10px;display:none;font-size:13px}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modalbox{background:white;border-radius:20px;padding:20px;width:380px;max-width:100%;max-height:85vh;overflow:auto}
@@ -63,15 +64,19 @@ header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-we
 .copybtn{background:#e5e7eb;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px}
 .closebtn{background:#111827;color:white;border:none;padding:10px;width:100%;border-radius:12px;margin-top:8px}
 .savebtn{background:#059669;color:white;border:none;padding:12px;width:100%;border-radius:12px;font-weight:800;margin-top:8px;font-size:16px}
+@media(max-width:900px){
+header{flex-direction:column} .main{flex-direction:column} .left{width:100%;position:static} .products{grid-template-columns:repeat(2,1fr)} .bottom-row{flex-direction:column}
+}
 </style>
 </head>
 <body>
-<header><h1>🛒 كاشير عمر الأصبحي</h1><p>تريم / حضرموت - فاتورة ضريبية معتمدة</p><div class="zatca-badge">✅ متوافق مع نظام الفاتورة الإلكترونية</div></header>
+<header><div><h1>🛒 كاشير عمر الأصبحي</h1><p>تريم / حضرموت - فاتورة بيع</p></div><div class="zatca-badge">✅ متوافق مع نظام الفاتورة الإلكترونية</div></header>
 <div class="main">
-<div>
+<div class="right">
 <div id="lowAlert" class="lowalert"></div>
 <div class="products" id="products"></div>
 <button class="printall" onclick="printAllBarcodes()">🏷️ طباعة كل الباركودات</button>
+<div class="bottom-row">
 <div class="addbox">
 <b>➕ إضافة منتج جديد</b>
 <input id="newName" placeholder="اسم المنتج">
@@ -87,19 +92,21 @@ header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-we
 <div class="stat"><span>🧾 ضريبة اليوم 15%:</span><span id="dayVat">0 ر.س</span></div>
 <div class="history" id="history"><div style="text-align:center;color:#999">لا توجد مبيعات اليوم بعد</div></div>
 <button class="reportbtn" onclick="showReport()">📋 تقرير آخر اليوم</button>
-<button class="settingsbtn" onclick="openSettings()">⚙️ إعدادات المحل - الرقم الضريبي</button>
-<button class="resetbtn" onclick="resetDay()">🔄 تصفير مبيعات اليوم</button>
+<button class="settingsbtn" onclick="openSettings()">⚙️ إعدادات المحل</button>
+<button class="resetbtn" onclick="resetDay()">🔄 تصفير اليوم</button>
 </div>
 </div>
+</div>
+<div class="left">
 <div class="bill">
-<h2>🧾 فاتورة ضريبية</h2>
+<h2>🧾 فاتورة بيع</h2>
 <div class="scanbox" id="scanBox">
-<label>📷 امسح الباركود بالجهاز - جاهز ✅</label>
+<label>📷 امسح الباركود - جاهز ✅</label>
 <input id="barcodeInput" placeholder="امسح هنا بالجهاز" autocomplete="off" inputmode="numeric">
 <small>خلي المؤشر هنا وامسح</small>
 </div>
 <div id="items"><p style="text-align:center;color:#999">امسح الباركود أو اضغط على المنتج</p></div>
-<div style="margin-top:12px;border-top:1px dashed #ccc;padding-top:10px">
+<div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
 <div class="vatline"><span>الإجمالي قبل الضريبة:</span><span id="beforeVat">0.00 ر.س</span></div>
 <div class="vatline"><span>ضريبة القيمة المضافة 15%:</span><span id="vatAmt">0.00 ر.س</span></div>
 </div>
@@ -109,7 +116,8 @@ header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-we
 <input id="paid" type="number" placeholder="مثلاً: 20" oninput="calcChange()" onfocus="typingPaid=true" onblur="typingPaid=false">
 <div class="change" id="change">الباقي: 0 ر.س</div>
 </div>
-<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة فاتورة إلكترونية</button>
+<button class="btn sell" onclick="sell()">✅ إتمام البيع وطباعة فاتورة بيع</button>
+</div>
 </div>
 </div>
 <div class="modal" id="settingsModal"><div class="modalbox">
@@ -121,7 +129,6 @@ header h1{margin:0;font-size:24px} header p{margin:6px 0 0;color:#d1e7dd;font-we
 <label>رقم الجوال (اختياري):</label><input id="setPhone" placeholder="05xxxxxxxx">
 <button class="savebtn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
 <button class="closebtn" onclick="closeSettings()">إلغاء</button>
-<p style="font-size:12px;color:#666;text-align:center">لما تطلع رقمك الضريبي الحقيقي، غيره هنا والفاتورة تتحدث تلقائياً</p>
 </div></div>
 <div class="modal" id="editModal"><div class="modalbox">
 <h3 style="text-align:center;margin:0 0 10px">✏️ تعديل المنتج</h3>
@@ -308,20 +315,20 @@ shopSettings.vat=document.getElementById('setVat').value.trim()||shopSettings.va
 shopSettings.cr=document.getElementById('setCr').value.trim()||shopSettings.cr;
 shopSettings.address=document.getElementById('setAddress').value.trim()||shopSettings.address;
 shopSettings.phone=document.getElementById('setPhone').value.trim();
-saveShop(); closeSettings(); alert('تم حفظ بيانات المحل ✅\nالفاتورة الحين باسم: '+shopSettings.name);
+saveShop(); closeSettings(); alert('تم حفظ بيانات المحل ✅');
 }
 function printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, timeStr, invoiceNo){
 let bd=vatBreakdown(totalCopy);
 let qrData=zatcaQR();
 let rows='';
 for(let n in cartCopy){ let q=cartCopy[n]; let p=products.find(x=>x.name==n); if(!p) continue; let sum=q*p.price; rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px"><span>'+n+' × '+q+'</span><span>'+sum.toFixed(2)+' ر.س</span></div>'; }
-let html='<html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ضريبية</title><style>body{font-family:Arial;width:80mm;margin:0 auto;padding:10px;text-align:center;font-size:14px} hr{border:none;border-top:1px dashed black;margin:8px 0} .tot{display:flex;justify-content:space-between;font-weight:bold} .small{font-size:12px;color:#333}</style></head><body>';
+let html='<html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة بيع</title><style>body{font-family:Arial;width:80mm;margin:0 auto;padding:10px;text-align:center;font-size:14px} hr{border:none;border-top:1px dashed black;margin:8px 0} .tot{display:flex;justify-content:space-between;font-weight:bold} .small{font-size:12px;color:#333}</style></head><body>';
 html+='<h3 style="margin:0">'+shopSettings.name+'</h3>';
 html+='<p style="margin:3px 0">'+shopSettings.address+'</p>';
 if(shopSettings.phone) html+='<p style="margin:3px 0">جوال: '+shopSettings.phone+'</p>';
 html+='<p style="margin:3px 0">الرقم الضريبي: '+shopSettings.vat+'</p>';
 html+='<p style="margin:3px 0">السجل التجاري: '+shopSettings.cr+'</p>';
-html+='<p style="margin:5px 0;font-weight:bold">فاتورة ضريبية - Tax Invoice</p>';
+html+='<p style="margin:5px 0;font-weight:bold">فاتورة بيع - Sales Invoice</p>';
 html+='<p style="margin:3px 0">رقم الفاتورة: '+invoiceNo+'</p>';
 html+='<p style="margin:3px 0">'+dateStr+' - '+timeStr+'</p><hr>'+rows+'<hr>';
 html+='<div style="display:flex;justify-content:space-between"><span>الإجمالي قبل الضريبة:</span><span>'+bd.before.toFixed(2)+' ر.س</span></div>';
@@ -329,7 +336,7 @@ html+='<div style="display:flex;justify-content:space-between"><span>ض.ق.م 15
 html+='<div class="tot" style="font-size:16px;margin-top:5px"><span>الإجمالي شامل الضريبة:</span><span>'+totalCopy.toFixed(2)+' ر.س</span></div>';
 if(paidCopy>0){ html+='<div style="display:flex;justify-content:space-between;margin-top:5px"><span>المدفوع:</span><span>'+paidCopy.toFixed(2)+' ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الباقي:</span><span>'+changeCopy.toFixed(2)+' ر.س</span></div>'; }
 html+='<hr><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(qrData)+'" style="width:130px;height:130px"><p class="small">امسح الكود للتحقق من الفاتورة<br>متوافق مع نظام الفاتورة الإلكترونية</p>';
-html+='<hr><p>شكراً لزيارتكم ❤️</p><p class="small">نظام كاشير عمر - فاتورة ضريبية</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),600)}<\/script></body></html>';
+html+='<hr><p>شكراً لزيارتكم ❤️</p><p class="small">نظام كاشير عمر - فاتورة بيع</p><script>window.onload=function(){window.print(); setTimeout(()=>window.close(),600)}<\/script></body></html>';
 let w=window.open('', '_blank', 'width=340,height=600');
 w.document.write(html); w.document.close();
 }
@@ -345,7 +352,7 @@ localStorage.setItem('sales_omar', JSON.stringify(sales)); renderSales();
 for(let n in cart){ let p=products.find(x=>x.name==n); if(p){ p.stock=(p.stock||0)-cart[n]; if(p.stock<0) p.stock=0; } }
 saveProducts(); renderProducts();
 let cartCopy={...cart}; let totalCopy=total; let paidCopy=paid; let changeCopy=ch>0?ch:0;
-alert('تم البيع ✅\nفاتورة رقم: '+invoiceNo+'\nالإجمالي: '+totalCopy.toFixed(2)+' ر.س\nالضريبة 15%: '+vatBreakdown(totalCopy).vat.toFixed(2)+' ر.س');
+alert('تم البيع ✅\nفاتورة رقم: '+invoiceNo+'\nالإجمالي: '+totalCopy.toFixed(2)+' ر.س');
 printReceipt(cartCopy, totalCopy, paidCopy, changeCopy, dateStr, time, invoiceNo);
 cart={}; document.getElementById('paid').value=''; render();
 typingPaid=false; setTimeout(focusBarcode,300);
