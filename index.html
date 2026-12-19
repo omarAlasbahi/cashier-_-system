@@ -1,248 +1,131 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير الدمام سوبر V8 - تصميم جديد</title>
+<title>كاشير الدمام سوبر V9 - مثل الصورة</title>
 <style>
-/* ===== واجهة الدخول - لم تتغير أبداً ===== */
-body{font-family:Arial;background:#0b1220;margin:0;padding:10px;color:#111}
-.header{background:#0a0f1e;color:#fff;padding:16px;border-radius:16px;text-align:center;border-bottom:4px solid #16a34a;box-shadow:0 4px 20px rgba(0,0,0,.2)}
-.header h1{margin:0;font-size:26px}
-.header h1 span{color:#22c55e}
-.badge{background:#16a34a;color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+body{font-family:Arial;background:#e8f5e9;margin:0;padding:0}
 .login{max-width:420px;margin:50px auto;background:#fff;padding:20px;border-radius:12px;text-align:center}
 .login input{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
 .login .btn{background:#0f3a6d;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px;cursor:pointer}
-
-/* ===== التصميم الجديد للكاشير ===== */
-.box{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+/* ===== نفس الصورة ===== */
+.topbar{background:#0b3d2e;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.topbar h1{margin:0;font-size:20px}
+.topbar h1 span{color:#4ade80}
+.topbar button{background:#fff;color:#0b3d2e;border:0;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer}
+.cats{display:flex;gap:8px;padding:12px;overflow-x:auto}
+.cats button{white-space:nowrap;border:0;padding:10px 18px;border-radius:20px;background:#fff;font-weight:bold;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.cats button.active{background:#16a34a;color:#fff}
+.mainWrap{display:flex;gap:14px;padding:0 12px 12px;align-items:flex-start}
 .products{flex:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.products button{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:18px 10px;font-size:17px;font-weight:bold;cursor:pointer;position:relative;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.products button:hover{border-color:#16a34a;transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,163,74,.2)}
-.products button .price{color:#16a34a;font-size:19px;display:block;margin-top:6px}
-.invoice{flex:1;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);position:sticky;top:10px;min-width:300px}
-.row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee}
-.total{font-size:21px;font-weight:bold;color:#111}
-.change{font-size:18px;font-weight:bold;color:#16a34a;background:#dcfce7;padding:10px;border-radius:10px;text-align:center;margin-top:8px}
-.pay{width:100%;background:#16a34a;color:#fff;border:0;padding:14px;font-size:19px;font-weight:bold;border-radius:12px;margin-top:8px;cursor:pointer}
-.payPrint{width:100%;background:#0a0f1e;color:#fff;border:0;padding:14px;font-size:19px;font-weight:bold;border-radius:12px;margin-top:8px;cursor:pointer}
+.pcard{background:#fff;border-radius:16px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative;border:2px solid transparent}
+.pcard:active{border-color:#16a34a}
+.pcard .img{font-size:42px;background:#f0fdf4;border-radius:12px;padding:10px;margin-bottom:8px}
+.pcard b{font-size:16px}
+.pcard .price{color:#16a34a;font-weight:bold;font-size:18px;margin-top:4px}
+.pcard .stock{font-size:11px;color:#64748b}
+.invoice{flex:1;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);min-width:300px;position:sticky;top:70px}
+.invoice h3{margin:0 0 8px 0;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:15px}
+.totalBox{background:#dcfce7;border-radius:12px;padding:12px;margin-top:10px;text-align:center}
+.totalBox .t{font-size:22px;font-weight:bold;color:#15803d}
 input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #cbd5e1;font-size:16px;box-sizing:border-box}
 .btn{background:#0f3a6d;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-size:16px;cursor:pointer}
-.del{position:absolute;top:6px;left:6px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer}
-.edit{position:absolute;top:6px;right:6px;background:#f59e0b;color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer}
-.stock{font-size:12px;color:#64748b;font-weight:normal}
-.barcodeBox{background:#fff;padding:12px;border-radius:16px;margin:12px 0;border:2px dashed #16a34a}
-.barcodeBox input{font-size:20px;text-align:center;background:#f0fdf4;border-color:#16a34a}
+.pay{width:100%;background:#16a34a;color:#fff;border:0;padding:14px;font-size:19px;font-weight:bold;border-radius:12px;margin-top:8px;cursor:pointer}
+.payPrint{width:100%;background:#0b3d2e;color:#fff;border:0;padding:14px;font-size:18px;font-weight:bold;border-radius:12px;margin-top:8px;cursor:pointer}
+.barcodeBox{background:#fff;margin:0 12px 12px;padding:12px;border-radius:14px;border:2px dashed #16a34a}
+.barcodeBox input{font-size:19px;text-align:center;background:#f0fdf4}
+.del{position:absolute;top:6px;left:6px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.edit{position:absolute;top:6px;right:6px;background:#f59e0b;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
 .zbox{background:#fef3c7;border:2px dashed #f59e0b;padding:12px;border-radius:12px;margin-top:10px}
-.returnBtn{background:#dc2626;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-size:16px;margin-top:8px}
 .locked{background:#fee2e2;color:#991b1b;padding:12px;border-radius:10px;text-align:center;margin-top:10px}
-.tabBtn{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}
 #printArea{display:none}
-@media print{
-  body *{visibility:hidden}
-  #printArea, #printArea *{visibility:visible}
-  #printArea{display:block;position:absolute;top:0;right:0;width:80mm;padding:5mm;font-family:Arial;text-align:center;color:#000}
-  #printArea .p-row{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px dashed #999;padding:4px 0}
-  #printArea h2{margin:5px 0;font-size:18px}
-  #printArea p{margin:3px 0;font-size:12px}
-  #printArea .p-total{font-size:16px;font-weight:bold}
-  #printArea .qr{font-size:30px;margin:8px 0}
-}
-@media(max-width:700px){.products{grid-template-columns:1fr 1fr}.invoice{position:static}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;top:0;right:0;width:80mm;padding:5mm;font-family:Arial;text-align:center;color:#000}#printArea .p-row{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px dashed #999;padding:4px 0}}
+@media(max-width:750px){.mainWrap{flex-direction:column}.invoice{position:static;width:100%;box-sizing:border-box}.products{width:100%}}
 </style>
 </head>
 <body>
-
-<div id="app">
-<!-- ===== شاشة الدخول - نفسها بالضبط ===== -->
 <div id="loginScreen" class="login">
 <h2>☕ كاشير الدمام سوبر V7.3</h2><p>اسم الكاشير يطلع بالفاتورة</p>
 <input id="userName" placeholder="اكتب اسمك الحقيقي - مثال: عمر">
 <input id="pass" type="password" placeholder="كلمة المرور">
 <button class="btn" onclick="login()">دخول 🚀</button>
 <div style="background:#f8fafc;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;text-align:right">
-<b>للتجربة - اكتب أي اسم:</b><br>
-👨‍💼 مدير: اكتب اسمك + <b>1234</b><br>
-🧑‍💻 كاشير: اكتب اسمك + <b>1111</b><br>
-مثال: <b>عمر</b> + 1234 = مدير عمر<br>
-مثال: <b>أحمد</b> + 1111 = كاشير أحمد
+<b>للتجربة - اكتب أي اسم:</b><br>👨‍💼 مدير: اكتب اسمك + <b>1234</b><br>🧑‍💻 كاشير: اكتب اسمك + <b>1111</b><br>مثال: <b>عمر</b> + 1234 = مدير عمر<br>مثال: <b>أحمد</b> + 1111 = كاشير أحمد
 </div>
 </div>
 
 <div id="main" style="display:none">
-<div class="header"><h1>☕ كاشير <span>الدمام سوبر</span></h1><p>أهلاً <span id="showUser" style="font-weight:bold"></span> <span id="roleBadge" class="badge"></span> | وردية: <span id="shiftNo">1</span> | <button onclick="logout()" style="background:#fff;color:#0f3a6d;border:0;padding:5px 12px;border-radius:6px;font-weight:bold;cursor:pointer">خروج</button></p><p id="userInfo" style="font-size:12px;color:#94a3b8"></p></div>
+<div class="topbar"><h1>☕ كاشير <span>الدمام سوبر</span></h1><div><span id="showUser" style="font-weight:bold"></span> <span id="roleBadge" style="background:#16a34a;padding:4px 10px;border-radius:20px;font-size:12px"></span> <button onclick="logout()">خروج</button></div></div>
+<p id="userInfo" style="text-align:center;font-size:12px;color:#64748b;margin:6px"></p>
 
-<div class="barcodeBox">
-<label>📷 امسح الباركود</label>
-<input id="barcode" placeholder="اكتب 1001 وجرب..." autocomplete="off">
-<p id="barcodeMsg" style="font-size:13px;color:#16a34a;margin:5px 0;text-align:center"></p>
-</div>
+<div class="barcodeBox"><label>📷 امسح الباركود</label><input id="barcode" placeholder="اكتب 1001 وجرب..." autocomplete="off"><p id="barcodeMsg" style="font-size:13px;color:#16a34a;margin:5px 0;text-align:center"></p></div>
 
-<div style="display:flex;gap:10px">
-<button onclick="showTab('sale')" class="tabBtn" style="background:#16a34a">🛒 بيع</button>
-<button onclick="showTab('return')" class="tabBtn" style="background:#dc2626">↩️ مرتجع</button>
-<button onclick="showTab('close')" class="tabBtn" style="background:#f59e0b">🔒 إغلاق وردية</button>
-</div>
+<div style="display:flex;gap:8px;padding:0 12px 8px"><button onclick="showTab('sale')" style="flex:1;padding:12px;background:#16a34a;color:#fff;border:0;border-radius:12px;font-weight:bold">🛒 بيع</button><button onclick="showTab('return')" style="flex:1;padding:12px;background:#dc2626;color:#fff;border:0;border-radius:12px;font-weight:bold">↩️ مرتجع</button><button onclick="showTab('close')" style="flex:1;padding:12px;background:#f59e0b;color:#fff;border:0;border-radius:12px;font-weight:bold">🔒 إغلاق وردية</button></div>
 
-<div id="tab-sale" style="margin-top:12px">
-<div class="box">
-<div style="flex:2">
+<div id="tab-sale">
+<div class="cats"><button class="active" onclick="filterCat('all',this)">الكل</button><button onclick="filterCat('drink',this)">🥤 مشروبات</button><button onclick="filterCat('bakery',this)">🥐 مخبوزات</button><button onclick="filterCat('meal',this)">🥪 وجبات</button></div>
+<div class="mainWrap">
+<div style="flex:2;width:100%">
 <div class="products" id="products"></div>
-<div id="addBox" style="background:#fff;padding:12px;border-radius:16px;margin-top:12px">
-<h3>➕ أضف صنف - مدير</h3>
-<input id="newName" placeholder="اسم الصنف"><input id="newPrice" type="number" placeholder="السعر"><input id="newStock" type="number" placeholder="الكمية"><input id="newBarcode" placeholder="الباركود">
-<button class="btn" onclick="addNewProduct()">إضافة</button>
-</div>
+<div id="addBox" style="background:#fff;padding:12px;border-radius:16px;margin-top:12px"><h3>➕ أضف صنف - مدير</h3><input id="newName" placeholder="اسم الصنف"><input id="newPrice" type="number" placeholder="السعر"><input id="newStock" type="number" placeholder="الكمية"><input id="newBarcode" placeholder="الباركود"><select id="newCat"><option value="drink">مشروبات</option><option value="bakery">مخبوزات</option><option value="meal">وجبات</option></select><button class="btn" onclick="addNewProduct()">إضافة</button></div>
 </div>
 <div class="invoice">
-<h3 style="margin:0">🧾 الفاتورة الحالية - رقم <span id="invNo">1</span></h3>
-<p style="font-size:13px;color:#666;margin:6px 0">الكاشير: <b id="invCashier">-</b> | <span id="invRole"></span></p>
-<div id="items"></div><hr>
+<h3>🧾 الفاتورة - رقم <span id="invNo">1</span></h3><p style="font-size:13px;color:#666;margin:0">الكاشير: <b id="invCashier">-</b> | <span id="invRole"></span> | وردية <span id="shiftNo">1</span></p>
+<div id="items" style="margin-top:8px"></div><hr>
 <input id="discount" type="number" placeholder="الخصم - مدير فقط" oninput="show()">
-<div class="row"><span>المجموع:</span><span id="sub">0</span></div>
-<div class="row"><span>الضريبة 15%:</span><span id="vat">0</span></div>
-<div class="row total"><span>الإجمالي:</span><span id="total">0</span></div>
+<div class="row"><span>المجموع:</span><span id="sub">0</span></div><div class="row"><span>الضريبة 15%:</span><span id="vat">0</span></div>
+<div class="totalBox"><div>الإجمالي</div><div class="t"><span id="total">0</span></div></div>
 <select id="payMethod" onchange="toggleCash()"><option>نقدي 💵</option><option>شبكة 💳</option><option>آبل باي 📱</option></select>
-<div id="cashBox">
-<label>💵 كم اعطاك الزبون؟</label>
-<input id="cashGiven" type="number" placeholder="مثال: 100" oninput="calcChange()">
-<div id="changeBox" class="change" style="display:none">الباقي: <span id="changeVal">0</span> ر.س</div>
-</div>
-<button class="pay" onclick="pay(false)">دفع ✅ بدون طباعة</button>
-<button class="payPrint" onclick="pay(true)">🖨️ دفع وطباعة الفاتورة</button>
-<button onclick="printLast()" style="width:100%;margin-top:8px;padding:10px;background:#fff;border:1px solid #0f3a6d;border-radius:10px;cursor:pointer">🖨️ إعادة طباعة آخر فاتورة</button>
-<button onclick="clearAll()" style="width:100%;margin-top:5px;padding:10px;border:0;background:#f1f5f9;border-radius:10px;cursor:pointer">مسح</button>
-</div>
-</div>
-</div>
+<div id="cashBox"><label>💵 كم اعطاك الزبون؟</label><input id="cashGiven" type="number" placeholder="مثال: 100" oninput="calcChange()"><div id="changeBox" style="display:none;background:#dcfce7;padding:8px;border-radius:8px;text-align:center;font-weight:bold;color:#15803d">الباقي: <span id="changeVal">0</span> ر.س</div></div>
+<button class="pay" onclick="pay(false)">دفع ✅ بدون طباعة</button><button class="payPrint" onclick="pay(true)">🖨️ دفع وطباعة</button><button onclick="printLast()" style="width:100%;margin-top:8px;padding:10px;background:#fff;border:1px solid #0b3d2e;border-radius:10px">🖨️ إعادة طباعة آخر فاتورة</button><button onclick="clearAll()" style="width:100%;margin-top:5px;padding:10px;border:0;background:#f1f5f9;border-radius:10px">مسح</button>
+</div></div></div>
 
-<div id="tab-return" style="display:none;margin-top:10px;background:#fff;padding:15px;border-radius:16px">
-<h3>↩️ مرتجع</h3><div id="returnForm"><select id="retProduct"></select><input id="retQty" type="number" value="1"><input id="retReason" placeholder="سبب الإرجاع"><button class="returnBtn" onclick="doReturn()">تأكيد المرتجع</button></div>
-<div id="returnLocked" class="locked" style="display:none">🔒 المرتجع يحتاج مدير</div>
-<div id="returnList"></div>
+<div id="tab-return" style="display:none;margin:12px;background:#fff;padding:15px;border-radius:16px"><h3>↩️ مرتجع</h3><div id="returnForm"><select id="retProduct"></select><input id="retQty" type="number" value="1"><input id="retReason" placeholder="سبب الإرجاع"><button style="background:#dc2626;color:#fff;border:0;padding:11px;border-radius:10px;width:100%" onclick="doReturn()">تأكيد المرتجع</button></div><div id="returnLocked" class="locked" style="display:none">🔒 المرتجع يحتاج مدير</div><div id="returnList"></div></div>
+<div id="tab-close" style="display:none;margin:12px"><div id="zArea"><div class="zbox" id="zReport"></div><button class="btn" style="background:#dc2626;margin-top:10px" onclick="closeShift()">إغلاق الوردية 🔒</button><button class="btn" style="background:#0b3d2e;margin-top:8px" onclick="printZ()">🖨️ طباعة تقرير Z</button></div><div id="zLocked" class="locked" style="display:none">🔒 للمدير فقط</div></div>
+<div id="report" style="margin:12px;background:#fff;padding:12px;border-radius:12px"></div>
 </div>
-
-<div id="tab-close" style="display:none;margin-top:10px">
-<div id="zArea"><div class="zbox" id="zReport"></div><button class="btn" style="background:#dc2626;margin-top:10px" onclick="closeShift()">إغلاق الوردية 🔒</button>
-<button class="btn" style="background:#0f3a6d;margin-top:8px" onclick="printZ()">🖨️ طباعة تقرير Z</button></div>
-<div id="zLocked" class="locked" style="display:none">🔒 للمدير فقط</div>
-</div>
-<div id="report" style="margin-top:15px;background:#fff;padding:12px;border-radius:12px"></div>
-</div>
-</div>
-
 <div id="printArea"></div>
-
 <script>
 let products = JSON.parse(localStorage.getItem('myProductsV73')) || [
- {name:'قهوة لاتيه', price:15, stock:50, barcode:'1001'},
- {name:'كروسان', price:10, stock:30, barcode:'1002'},
- {name:'مياه معدنية', price:2, stock:100, barcode:'1003'},
- {name:'ساندويتش دجاج', price:20, stock:20, barcode:'1004'}
+ {name:'قهوة لاتيه', price:15, stock:50, barcode:'1001', cat:'drink', emoji:'☕'},
+ {name:'كروسان', price:10, stock:30, barcode:'1002', cat:'bakery', emoji:'🥐'},
+ {name:'مياه معدنية', price:2, stock:100, barcode:'1003', cat:'drink', emoji:'💧'},
+ {name:'ساندويتش دجاج', price:20, stock:20, barcode:'1004', cat:'meal', emoji:'🥪'}
 ];
+let curCat='all';
 let cart={}; let sales=JSON.parse(localStorage.getItem('mySalesV73'))||[]; let returns=JSON.parse(localStorage.getItem('myReturnsV73'))||[];
 let shiftNo=Number(localStorage.getItem('shiftNoV73')||1); let invNo=Number(localStorage.getItem('invNoV73')||1); let lastInvoice=null;
 let currentRole='cashier'; let currentUser=''; let currentUserName='';
 document.getElementById('shiftNo').innerText=shiftNo; document.getElementById('invNo').innerText=invNo;
-function login(){
- let rawName=document.getElementById('userName').value.trim();
- let p=document.getElementById('pass').value;
- if(!rawName) return alert('اكتب اسمك أولاً!');
- if(p==='1234'){currentRole='manager';}
- else if(p==='1111'){currentRole='cashier';}
- else return alert('كلمة المرور غلط! مدير = 1234 ، كاشير = 1111');
- currentUserName = rawName;
- currentUser = rawName + (currentRole==='manager' ? ' (مدير)' : ' (كاشير)');
- document.getElementById('loginScreen').style.display='none';document.getElementById('main').style.display='block';
- document.getElementById('showUser').innerText=currentUserName;
- document.getElementById('roleBadge').innerText=currentRole==='manager'?'👨‍💼 مدير':'🧑‍💻 كاشير';
- document.getElementById('userInfo').innerText='دخول باسم: '+currentUserName+' - الدور: '+(currentRole==='manager'?'مدير':'كاشير');
- document.getElementById('invCashier').innerText=currentUserName;
- document.getElementById('invRole').innerText=currentRole==='manager'?'مدير':'كاشير';
- applyPermissions(); renderProducts(); show();
- setTimeout(()=>document.getElementById('barcode').focus(),100);
-}
-function applyPermissions(){
- let m=currentRole==='manager';
- document.getElementById('addBox').style.display=m?'block':'none';
- document.getElementById('discount').disabled=!m;
- document.getElementById('returnForm').style.display=m?'block':'none';
- document.getElementById('returnLocked').style.display=m?'none':'block';
- document.getElementById('zArea').style.display=m?'block':'none';
- document.getElementById('zLocked').style.display=m?'none':'block';
- document.getElementById('report').style.display=m?'block':'none';
-}
+function login(){let rawName=document.getElementById('userName').value.trim();let p=document.getElementById('pass').value;if(!rawName) return alert('اكتب اسمك أولاً!');if(p==='1234'){currentRole='manager';}else if(p==='1111'){currentRole='cashier';}else return alert('كلمة المرور غلط! مدير = 1234 ، كاشير = 1111');currentUserName=rawName;currentUser=rawName+(currentRole==='manager'?' (مدير)':' (كاشير)');document.getElementById('loginScreen').style.display='none';document.getElementById('main').style.display='block';document.getElementById('showUser').innerText=currentUserName;document.getElementById('roleBadge').innerText=currentRole==='manager'?'👨‍💼 مدير':'🧑‍💻 كاشير';document.getElementById('userInfo').innerText='دخول باسم: '+currentUserName+' - الدور: '+(currentRole==='manager'?'مدير':'كاشير');document.getElementById('invCashier').innerText=currentUserName;document.getElementById('invRole').innerText=currentRole==='manager'?'مدير':'كاشير';applyPermissions();renderProducts();show();setTimeout(()=>document.getElementById('barcode').focus(),100);}
+function applyPermissions(){let m=currentRole==='manager';document.getElementById('addBox').style.display=m?'block':'none';document.getElementById('discount').disabled=!m;document.getElementById('returnForm').style.display=m?'block':'none';document.getElementById('returnLocked').style.display=m?'none':'block';document.getElementById('zArea').style.display=m?'block':'none';document.getElementById('zLocked').style.display=m?'none':'block';document.getElementById('report').style.display=m?'block':'none';}
 function logout(){location.reload();}
-function showTab(t){if(t==='close'&&currentRole!=='manager'){alert('للمدير فقط');return;}['sale','return','close'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none'); if(t==='close')renderZ(); if(t==='return')renderReturn();}
+function filterCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderProducts();}
+function showTab(t){if(t==='close'&&currentRole!=='manager'){alert('للمدير فقط');return;}['sale','return','close'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');if(t==='close')renderZ();if(t==='return')renderReturn();}
 function save(){localStorage.setItem('myProductsV73',JSON.stringify(products));}
-function renderProducts(){
- document.getElementById('products').innerHTML=products.map((p,i)=>`<button onclick="addItem('${p.name}',${p.price},${i})">${p.name}<span class="price">${p.price} ر.س</span><br><span class="stock">كود: ${p.barcode} | متبقي: ${p.stock}</span>${currentRole==='manager'?`<span class="edit" onclick="event.stopPropagation();editProduct(${i})">✏️</span><span class="del" onclick="event.stopPropagation();deleteProduct(${i})">x</span>`:''}</button>`).join('');
- document.getElementById('retProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
-}
+function renderProducts(){let list=products.filter(p=>curCat==='all'||p.cat===curCat);document.getElementById('products').innerHTML=list.map(p=>{let i=products.indexOf(p);return `<div class="pcard" onclick="addItem('${p.name}',${p.price},${i})"><div class="img">${p.emoji||'🛒'}</div><b>${p.name}</b><div class="price">${p.price} ر.س</div><div class="stock">كود: ${p.barcode} | متبقي: ${p.stock}</div>${currentRole==='manager'?`<span class="edit" onclick="event.stopPropagation();editProduct(${i})">✏️</span><span class="del" onclick="event.stopPropagation();deleteProduct(${i})">x</span>`:''}</div>`}).join('');document.getElementById('retProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');}
 function editProduct(i){if(currentRole!=='manager')return;let p=products[i];let n=prompt('اسم الصنف:',p.name);if(n===null)return;let pr=prompt('السعر:',p.price);if(pr===null)return;let st=prompt('الكمية:',p.stock);if(st===null)return;let bc=prompt('الباركود:',p.barcode);if(bc===null)return;p.name=n||p.name;p.price=Number(pr)||p.price;p.stock=Number(st);p.barcode=bc||p.barcode;save();renderProducts();}
 function deleteProduct(i){if(currentRole!=='manager')return;if(confirm('تحذف '+products[i].name+'؟')){products.splice(i,1);save();renderProducts();}}
-function addNewProduct(){if(currentRole!=='manager')return;let n=document.getElementById('newName').value.trim();let pr=Number(document.getElementById('newPrice').value);let st=Number(document.getElementById('newStock').value||50);let bc=document.getElementById('newBarcode').value.trim()||('10'+Math.floor(Math.random()*100));if(!n||!pr)return alert('اكتب الاسم والسعر');products.push({name:n,price:pr,stock:st,barcode:bc});save();renderProducts();}
-const barcodeInput=document.getElementById('barcode');
-barcodeInput.addEventListener('input',function(){let v=this.value.trim();if(!v)return;let f=products.find(p=>p.barcode===v||p.name===v);if(f){addItem(f.name,f.price,products.indexOf(f));document.getElementById('barcodeMsg').innerText='✅ تم إضافة: '+f.name;this.value='';}});
+function addNewProduct(){if(currentRole!=='manager')return;let n=document.getElementById('newName').value.trim();let pr=Number(document.getElementById('newPrice').value);let st=Number(document.getElementById('newStock').value||50);let bc=document.getElementById('newBarcode').value.trim()||('10'+Math.floor(Math.random()*100));let cat=document.getElementById('newCat').value;if(!n||!pr)return alert('اكتب الاسم والسعر');let em=cat==='drink'?'🥤':cat==='bakery'?'🥐':'🥪';products.push({name:n,price:pr,stock:st,barcode:bc,cat:cat,emoji:em});save();renderProducts();}
+const barcodeInput=document.getElementById('barcode');barcodeInput.addEventListener('input',function(){let v=this.value.trim();if(!v)return;let f=products.find(p=>p.barcode===v||p.name===v);if(f){addItem(f.name,f.price,products.indexOf(f));document.getElementById('barcodeMsg').innerText='✅ تم إضافة: '+f.name;this.value='';}});
 function addItem(name,price,idx){if(products[idx].stock<=0)return alert('خلص!');if(cart[name])cart[name].qty++;else cart[name]={price:price,qty:1,idx:idx};show();document.getElementById('barcode').focus();}
 function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];show();}
 function toggleCash(){let m=document.getElementById('payMethod').value;document.getElementById('cashBox').style.display=m.includes('نقدي')?'block':'none';calcChange();}
 function calcChange(){let given=Number(document.getElementById('cashGiven').value||0);let total=window._total||0;if(given>0){document.getElementById('changeBox').style.display='block';document.getElementById('changeVal').innerText=(given-total).toFixed(2);}else document.getElementById('changeBox').style.display='none';}
 function show(){let html='';let sub=0;for(let n in cart){let it=cart[n];let line=it.price*it.qty;sub+=line;html+=`<div class="row"><span>${n}</span><span><button onclick="changeQty('${n}',-1)">-</button> ${it.qty} <button onclick="changeQty('${n}',1)">+</button> = ${line}</span></div>`;}let disc=Number(document.getElementById('discount').value||0);if(currentRole!=='manager')disc=0;let after=Math.max(0,sub-disc);let vat=after*0.15;let total=after+vat;document.getElementById('items').innerHTML=html||'لا يوجد أصناف';document.getElementById('sub').innerText=sub.toFixed(2)+' ر.س';document.getElementById('vat').innerText=vat.toFixed(2)+' ر.س';document.getElementById('total').innerText=total.toFixed(2)+' ر.س';window._total=total;window._sub=sub;window._vat=vat;window._disc=disc;calcChange();updateReport();}
-function pay(withPrint){
- if(!window._total||window._total<=0)return alert('الفاتورة فاضية!');
- let method=document.getElementById('payMethod').value;
- let given=Number(document.getElementById('cashGiven').value||0);
- if(method.includes('نقدي')&&given>0&&given<window._total)return alert('المبلغ ناقص!');
- let items=[];
- for(let n in cart){let it=cart[n];items.push({name:n,qty:it.qty,price:it.price,total:it.price*it.qty}); products[it.idx].stock-=it.qty;}
- save();
- lastInvoice={no:invNo, date:new Date().toLocaleString('ar-SA'), items:items, sub:window._sub, disc:window._disc, vat:window._vat, total:window._total, method:method, given:given, change:method.includes('نقدي')&&given>0?given-window._total:0, cashier:currentUserName, role:currentRole==='manager'?'مدير':'كاشير'};
- sales.push({total:window._total,method:method,cashier:currentUserName}); localStorage.setItem('mySalesV73',JSON.stringify(sales));
- invNo++; localStorage.setItem('invNoV73',invNo); document.getElementById('invNo').innerText=invNo;
- if(withPrint){ buildPrint(lastInvoice); window.print(); }
- else alert('تم الدفع ✅ '+window._total.toFixed(2)+' ر.س - الكاشير: '+currentUserName);
- clearAll(); renderProducts();
-}
-function buildPrint(inv){
- let rows=inv.items.map(it=>`<div class="p-row"><span>${it.name} x ${it.qty}</span><span>${it.total.toFixed(2)}</span></div>`).join('');
- document.getElementById('printArea').innerHTML=`
- <h2>☕ كاشير الدمام سوبر</h2>
- <p>الدمام - المملكة العربية السعودية</p>
- <p>الرقم الضريبي: 300123456700003</p>
- <p>------------------------------</p>
- <p>فاتورة ضريبية مبسطة</p>
- <p>رقم الفاتورة: ${inv.no} | وردية: ${shiftNo}</p>
- <p>${inv.date}</p>
- <p><b>اسم الكاشير: ${inv.cashier}</b> - ${inv.role}</p>
- <p>------------------------------</p>
- ${rows}
- <p>------------------------------</p>
- <div class="p-row"><span>المجموع قبل الضريبة:</span><span>${inv.sub.toFixed(2)}</span></div>
- <div class="p-row"><span>الخصم:</span><span>${inv.disc.toFixed(2)}</span></div>
- <div class="p-row"><span>ضريبة 15%:</span><span>${inv.vat.toFixed(2)}</span></div>
- <div class="p-row p-total"><span>الإجمالي:</span><span>${inv.total.toFixed(2)} ر.س</span></div>
- <div class="p-row"><span>طريقة الدفع:</span><span>${inv.method}</span></div>
- ${inv.method.includes('نقدي')&&inv.given>0?`<div class="p-row"><span>اعطاك الزبون:</span><span>${inv.given.toFixed(2)}</span></div><div class="p-row"><span>الباقي:</span><span>${inv.change.toFixed(2)}</span></div>`:''}
- <div class="qr">⬛⬜⬛<br>QR</div>
- <p>متوافق مع الفاتورة الإلكترونية ZATCA</p>
- <p>الكاشير المسؤول: ${inv.cashier}</p>
- <p>*** شكراً لزيارتك ***</p>
- `;
-}
-function printLast(){ if(!lastInvoice) return alert('لا يوجد فاتورة بعد!'); buildPrint(lastInvoice); window.print(); }
-function printZ(){
- let s=sales.reduce((a,x)=>a+x.total,0); let r=returns.reduce((a,x)=>a+x.total,0);
- let cash=sales.filter(x=>x.method.includes('نقدي')).reduce((a,x)=>a+x.total,0);
- document.getElementById('printArea').innerHTML=`<h2>تقرير Z - وردية ${shiftNo}</h2><p>${new Date().toLocaleString('ar-SA')}</p><p><b>قفل الوردية: ${currentUserName}</b></p><div class="p-row"><span>مبيعات:</span><span>${s.toFixed(2)}</span></div><div class="p-row"><span>نقدي:</span><span>${cash.toFixed(2)}</span></div><div class="p-row"><span>مرتجعات:</span><span>-${r.toFixed(2)}</span></div><div class="p-row p-total"><span>الصافي:</span><span>${(s-r).toFixed(2)}</span></div>`; window.print();
-}
+function pay(withPrint){if(!window._total||window._total<=0)return alert('الفاتورة فاضية!');let method=document.getElementById('payMethod').value;let given=Number(document.getElementById('cashGiven').value||0);if(method.includes('نقدي')&&given>0&&given<window._total)return alert('المبلغ ناقص!');let items=[];for(let n in cart){let it=cart[n];items.push({name:n,qty:it.qty,price:it.price,total:it.price*it.qty});products[it.idx].stock-=it.qty;}save();lastInvoice={no:invNo,date:new Date().toLocaleString('ar-SA'),items:items,sub:window._sub,disc:window._disc,vat:window._vat,total:window._total,method:method,given:given,change:method.includes('نقدي')&&given>0?given-window._total:0,cashier:currentUserName,role:currentRole==='manager'?'مدير':'كاشير'};sales.push({total:window._total,method:method,cashier:currentUserName});localStorage.setItem('mySalesV73',JSON.stringify(sales));invNo++;localStorage.setItem('invNoV73',invNo);document.getElementById('invNo').innerText=invNo;if(withPrint){buildPrint(lastInvoice);window.print();}else alert('تم الدفع ✅ '+window._total.toFixed(2)+' ر.س - الكاشير: '+currentUserName);clearAll();renderProducts();}
+function buildPrint(inv){let rows=inv.items.map(it=>`<div class="p-row"><span>${it.name} x ${it.qty}</span><span>${it.total.toFixed(2)}</span></div>`).join('');document.getElementById('printArea').innerHTML=`<h2>☕ كاشير الدمام سوبر</h2><p>الدمام - المملكة العربية السعودية</p><p>الرقم الضريبي: 300123456700003</p><p>------------------------------</p><p>فاتورة ضريبية مبسطة</p><p>رقم الفاتورة: ${inv.no} | وردية: ${shiftNo}</p><p>${inv.date}</p><p><b>اسم الكاشير: ${inv.cashier}</b> - ${inv.role}</p><p>------------------------------</p>${rows}<p>------------------------------</p><div class="p-row"><span>المجموع قبل الضريبة:</span><span>${inv.sub.toFixed(2)}</span></div><div class="p-row"><span>الخصم:</span><span>${inv.disc.toFixed(2)}</span></div><div class="p-row"><span>ضريبة 15%:</span><span>${inv.vat.toFixed(2)}</span></div><div class="p-row p-total"><span>الإجمالي:</span><span>${inv.total.toFixed(2)} ر.س</span></div><div class="p-row"><span>طريقة الدفع:</span><span>${inv.method}</span></div>${inv.method.includes('نقدي')&&inv.given>0?`<div class="p-row"><span>اعطاك الزبون:</span><span>${inv.given.toFixed(2)}</span></div><div class="p-row"><span>الباقي:</span><span>${inv.change.toFixed(2)}</span></div>`:''}<div class="qr">⬛⬜⬛<br>QR</div><p>متوافق مع الفاتورة الإلكترونية ZATCA</p><p>الكاشير المسؤول: ${inv.cashier}</p><p>*** شكراً لزيارتك ***</p>`;}
+function printLast(){if(!lastInvoice) return alert('لا يوجد فاتورة بعد!');buildPrint(lastInvoice);window.print();}
+function printZ(){let s=sales.reduce((a,x)=>a+x.total,0);let r=returns.reduce((a,x)=>a+x.total,0);let cash=sales.filter(x=>x.method.includes('نقدي')).reduce((a,x)=>a+x.total,0);document.getElementById('printArea').innerHTML=`<h2>تقرير Z - وردية ${shiftNo}</h2><p>${new Date().toLocaleString('ar-SA')}</p><p><b>قفل الوردية: ${currentUserName}</b></p><div class="p-row"><span>مبيعات:</span><span>${s.toFixed(2)}</span></div><div class="p-row"><span>نقدي:</span><span>${cash.toFixed(2)}</span></div><div class="p-row"><span>مرتجعات:</span><span>-${r.toFixed(2)}</span></div><div class="p-row p-total"><span>الصافي:</span><span>${(s-r).toFixed(2)}</span></div>`;window.print();}
 function clearAll(){cart={};document.getElementById('discount').value='';document.getElementById('cashGiven').value='';document.getElementById('changeBox').style.display='none';show();}
 function doReturn(){if(currentRole!=='manager')return;let idx=Number(document.getElementById('retProduct').value);let qty=Number(document.getElementById('retQty').value||1);let reason=document.getElementById('retReason').value||'بدون سبب';let p=products[idx];let total=p.price*qty*1.15;p.stock+=qty;save();returns.push({name:p.name,qty:qty,total:total,reason:reason,by:currentUserName});localStorage.setItem('myReturnsV73',JSON.stringify(returns));alert('تم إرجاع '+qty+' x '+p.name+' بواسطة '+currentUserName);renderProducts();renderReturn();updateReport();}
 function renderReturn(){document.getElementById('returnList').innerHTML='<h4>سجل المرتجعات:</h4>'+(returns.length?returns.map(r=>`<div class="row"><span>${r.qty} x ${r.name} - بواسطة ${r.by||''}</span><span>${r.total.toFixed(2)}</span></div>`).join(''):'لا يوجد');}
 function updateReport(){if(currentRole!=='manager')return;let s=sales.reduce((a,x)=>a+x.total,0);let r=returns.reduce((a,x)=>a+x.total,0);document.getElementById('report').innerHTML=`📊 وردية ${shiftNo} | الكاشير: ${currentUserName} | مبيعات: ${sales.length} - ${s.toFixed(2)} | مرتجعات: ${returns.length} - ${r.toFixed(2)} | الصافي: ${(s-r).toFixed(2)}`;}
 function renderZ(){let s=sales.reduce((a,x)=>a+x.total,0);let r=returns.reduce((a,x)=>a+x.total,0);let cash=sales.filter(x=>x.method.includes('نقدي')).reduce((a,x)=>a+x.total,0);let card=sales.filter(x=>!x.method.includes('نقدي')).reduce((a,x)=>a+x.total,0);document.getElementById('zReport').innerHTML=`<h3>🧾 تقرير Z - وردية ${shiftNo}</h3><p>قفل الوردية: <b>${currentUserName}</b></p><div class="row"><span>مبيعات:</span><span>${s.toFixed(2)}</span></div><div class="row"><span>نقدي:</span><span>${cash.toFixed(2)}</span></div><div class="row"><span>شبكة:</span><span>${card.toFixed(2)}</span></div><div class="row"><span>مرتجعات:</span><span>-${r.toFixed(2)}</span></div><hr><div class="row total"><span>تسليم:</span><span>${cash.toFixed(2)}</span></div><div class="row total"><span>صافي:</span><span>${(s-r).toFixed(2)}</span></div>`;}
 function closeShift(){if(currentRole!=='manager')return;if(!confirm('تقفل الوردية؟'))return;renderZ();alert('تم إغلاق الوردية ✅ بواسطة '+currentUserName);sales=[];returns=[];localStorage.setItem('mySalesV73',JSON.stringify([]));localStorage.setItem('myReturnsV73',JSON.stringify([]));shiftNo++;localStorage.setItem('shiftNoV73',shiftNo);document.getElementById('shiftNo').innerText=shiftNo;updateReport();}
-renderProducts(); show(); toggleCash();
+renderProducts();show();toggleCash();
 </script>
 </body>
 </html>
