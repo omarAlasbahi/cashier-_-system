@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير الدمام سوبر V10 - سوبر ماركت</title>
+<title>كاشير الدمام سوبر V10.1 - المنتجات يسار</title>
 <style>
 body{font-family:Arial;background:#e8f5e9;margin:0;padding:0}
 .login{max-width:420px;margin:50px auto;background:#fff;padding:20px;border-radius:12px;text-align:center}
@@ -16,7 +16,9 @@ body{font-family:Arial;background:#e8f5e9;margin:0;padding:0}
 .cats{display:flex;gap:8px;padding:12px;overflow-x:auto}
 .cats button{white-space:nowrap;border:0;padding:10px 18px;border-radius:20px;background:#fff;font-weight:bold;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .cats button.active{background:#16a34a;color:#fff}
-.mainWrap{display:flex;gap:14px;padding:0 12px 12px;align-items:flex-start}
+/* التعديل هنا: خلينا الاتجاه LTR عشان المنتجات تكون يسار والفاتورة يمين */
+.mainWrap{display:flex;gap:14px;padding:0 12px 12px;align-items:flex-start;direction:ltr}
+.mainWrap > div{direction:rtl}
 .products{flex:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pcard{background:#fff;border-radius:16px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative;border:2px solid transparent}
 .pcard:active{border-color:#16a34a}
@@ -99,8 +101,6 @@ function getEmoji(name){
   if(name.includes('خبز')||name.includes('توست')) return '🍞';
   if(name.includes('شاي')) return '🍵';
   if(name.includes('دقيق')||name.includes('طحين')) return '🌾';
-  if(name.includes('مكرونة')||name.includes('معكرونة')) return '🍝';
-  if(name.includes('قهوة')) return '☕';
   return '🛒';
 }
 function getCat(name){
@@ -124,7 +124,6 @@ let defaultProducts=[
  {name:'شاي ربيع 100 كيس', price:25, stock:30, barcode:'2011', cat:'food', emoji:'🍵'},
  {name:'دقيق 5 كيلو', price:12, stock:30, barcode:'2012', cat:'food', emoji:'🌾'}
 ];
-// نستخدم مفتاح جديد V10 عشان تروح منتجات الكوفي القديمة وتجي منتجات السوبر
 let products = JSON.parse(localStorage.getItem('myProductsV10')) || defaultProducts;
 products = products.map(p=>{ p.emoji=getEmoji(p.name); p.cat=p.cat||getCat(p.name); return p; });
 localStorage.setItem('myProductsV10', JSON.stringify(products));
