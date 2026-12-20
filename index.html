@@ -60,7 +60,7 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 <body>
 <div id="loginScreen" class="login">
 <h2>☕ كاشير الدمام سوبر</h2>
-<input id="userName" placeholder="اكتب اسمك الحقيقي - مثال: عمر" autocomplete="off" onkeydown="if(event.key==='Enter'){document.getElementById('pass').focus();}">
+<input id="userName" placeholder="اكتب اسمك الحقيقي - مثال: عمر" autocomplete="off" oninput="autoGoPass()" onkeydown="if(event.key==='Enter'){document.getElementById('pass').focus();}">
 <input id="pass" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter'){login();}">
 <button class="btn" onclick="login()">دخول 🚀</button>
 <div style="background:#f8fafc;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;text-align:right">
@@ -112,6 +112,16 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 
 <div id="printArea"></div>
 <script>
+let autoTimer;
+function autoGoPass(){
+  clearTimeout(autoTimer);
+  let v = document.getElementById('userName').value.trim();
+  if(v.length >= 3){
+    autoTimer = setTimeout(function(){
+      document.getElementById('pass').focus();
+    }, 800);
+  }
+}
 function getEmoji(name){
   name=name||'';
   if(name.includes('حليب')||name.includes('لبن')||name.includes('زبادي')) return '🥛';
