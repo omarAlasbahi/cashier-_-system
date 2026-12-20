@@ -48,9 +48,9 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 .footer .links a.wa{background:#25D366;color:#fff;font-weight:bold}
 .footer .links a.phone{background:#fff;color:#0b3d2e;font-weight:bold}
 .footer .custom{margin-top:8px;background:#16a34a;display:inline-block;padding:7px 18px;border-radius:20px;font-weight:bold;font-size:14px}
-#payModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center}
-#payModal .card{background:#fff;padding:25px 20px;border-radius:20px;text-align:center;max-width:320px;width:90%}
-.spin{font-size:50px;animation:spin 1s infinite}
+#payModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center}
+#payModal .card{background:#fff;padding:30px 20px;border-radius:20px;text-align:center;max-width:340px;width:90%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.spin{font-size:70px;animation:spin 1s infinite}
 @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 #printArea{display:none}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;top:0;right:0;width:80mm;padding:5mm;font-family:Arial;text-align:center;color:#000}#printArea .p-row{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px dashed #999;padding:4px 0}}
@@ -194,9 +194,9 @@ function pay(withPrint){
   if(method.includes('نقدي')){ doPay(withPrint); return; }
   let isApple = method.includes('آبل');
   document.getElementById('payModalTitle').innerText = isApple ? '📱 قرب جوالك...' : '💳 مرر البطاقة...';
-  document.getElementById('payModalText').innerHTML = isApple ? 'قرب جوال العميل من الجهاز<br><b style="color:#16a34a;font-size:20px">'+window._total.toFixed(2)+' ر.س</b>' : 'مرر البطاقة أو قربها من الجهاز<br><b style="color:#16a34a;font-size:20px">'+window._total.toFixed(2)+' ر.س</b>';
+  document.getElementById('payModalText').innerHTML = isApple ? 'قرب جوال العميل من الجهاز<br><b style="color:#16a34a;font-size:22px">'+window._total.toFixed(2)+' ر.س</b>' : 'قرب البطاقة أو الجوال من الجهاز<br><b style="color:#16a34a;font-size:22px">'+window._total.toFixed(2)+' ر.س</b>';
   document.getElementById('payModal').style.display='flex';
-  setTimeout(()=>{ document.getElementById('payModal').style.display='none'; doPay(withPrint); }, 2000);
+  setTimeout(()=>{ document.getElementById('payModal').style.display='none'; doPay(withPrint); }, 2500);
 }
 function doPay(withPrint){
   let method=document.getElementById('payMethod').value;
