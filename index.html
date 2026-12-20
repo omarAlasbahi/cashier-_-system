@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كاشير الدمام سوبر V9 - مثل الصورة</title>
+<title>كاشير الدمام سوبر V9.1 - مثل الصورة</title>
 <style>
 body{font-family:Arial;background:#e8f5e9;margin:0;padding:0}
 .login{max-width:420px;margin:50px auto;background:#fff;padding:20px;border-radius:12px;text-align:center}
 .login input{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
 .login .btn{background:#0f3a6d;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px;cursor:pointer}
-/* ===== نفس الصورة ===== */
 .topbar{background:#0b3d2e;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .topbar h1{margin:0;font-size:20px}
 .topbar h1 span{color:#4ade80}
@@ -88,12 +87,35 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 </div>
 <div id="printArea"></div>
 <script>
+function getEmoji(name){
+  name = name || '';
+  if(name.includes('قهوة') || name.includes('لاتيه') || name.includes('شاي') || name.includes('عصير') || name.includes('كابتشينو')) return '☕';
+  if(name.includes('كروسان') || name.includes('خبز') || name.includes('كيك') || name.includes('دونات')) return '🥐';
+  if(name.includes('مياه') || name.includes('ماء') || name.includes('بيبسي') || name.includes('كولا') || name.includes('مشروب')) return '💧';
+  if(name.includes('ساندويتش') || name.includes('برجر') || name.includes('وجبة') || name.includes('دجاج')) return '🥪';
+  if(name.includes('شوكولاتة') || name.includes('شيبس') || name.includes('سناك')) return '🍫';
+  return '🛒';
+}
+function getCat(name){
+  name = name || '';
+  if(name.includes('قهوة') || name.includes('لاتيه') || name.includes('شاي') || name.includes('مياه') || name.includes('ماء') || name.includes('عصير') || name.includes('بيبسي') || name.includes('كولا')) return 'drink';
+  if(name.includes('كروسان') || name.includes('خبز') || name.includes('كيك') || name.includes('دونات')) return 'bakery';
+  return 'meal';
+}
 let products = JSON.parse(localStorage.getItem('myProductsV73')) || [
  {name:'قهوة لاتيه', price:15, stock:50, barcode:'1001', cat:'drink', emoji:'☕'},
  {name:'كروسان', price:10, stock:30, barcode:'1002', cat:'bakery', emoji:'🥐'},
  {name:'مياه معدنية', price:2, stock:100, barcode:'1003', cat:'drink', emoji:'💧'},
  {name:'ساندويتش دجاج', price:20, stock:20, barcode:'1004', cat:'meal', emoji:'🥪'}
 ];
+// إصلاح المنتجات القديمة: نضيف لها صورة وقسم تلقائياً
+products = products.map(p => {
+  p.emoji = p.emoji && p.emoji !== '🛒' ? p.emoji : getEmoji(p.name);
+  p.cat = p.cat || getCat(p.name);
+  return p;
+});
+localStorage.setItem('myProductsV73', JSON.stringify(products));
+
 let curCat='all';
 let cart={}; let sales=JSON.parse(localStorage.getItem('mySalesV73'))||[]; let returns=JSON.parse(localStorage.getItem('myReturnsV73'))||[];
 let shiftNo=Number(localStorage.getItem('shiftNoV73')||1); let invNo=Number(localStorage.getItem('invNoV73')||1); let lastInvoice=null;
@@ -105,10 +127,10 @@ function logout(){location.reload();}
 function filterCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderProducts();}
 function showTab(t){if(t==='close'&&currentRole!=='manager'){alert('للمدير فقط');return;}['sale','return','close'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');if(t==='close')renderZ();if(t==='return')renderReturn();}
 function save(){localStorage.setItem('myProductsV73',JSON.stringify(products));}
-function renderProducts(){let list=products.filter(p=>curCat==='all'||p.cat===curCat);document.getElementById('products').innerHTML=list.map(p=>{let i=products.indexOf(p);return `<div class="pcard" onclick="addItem('${p.name}',${p.price},${i})"><div class="img">${p.emoji||'🛒'}</div><b>${p.name}</b><div class="price">${p.price} ر.س</div><div class="stock">كود: ${p.barcode} | متبقي: ${p.stock}</div>${currentRole==='manager'?`<span class="edit" onclick="event.stopPropagation();editProduct(${i})">✏️</span><span class="del" onclick="event.stopPropagation();deleteProduct(${i})">x</span>`:''}</div>`}).join('');document.getElementById('retProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');}
-function editProduct(i){if(currentRole!=='manager')return;let p=products[i];let n=prompt('اسم الصنف:',p.name);if(n===null)return;let pr=prompt('السعر:',p.price);if(pr===null)return;let st=prompt('الكمية:',p.stock);if(st===null)return;let bc=prompt('الباركود:',p.barcode);if(bc===null)return;p.name=n||p.name;p.price=Number(pr)||p.price;p.stock=Number(st);p.barcode=bc||p.barcode;save();renderProducts();}
+function renderProducts(){let list=products.filter(p=>curCat==='all'||p.cat===curCat);document.getElementById('products').innerHTML=list.map(p=>{let i=products.indexOf(p);return `<div class="pcard" onclick="addItem('${p.name}',${p.price},${i})"><div class="img">${p.emoji||getEmoji(p.name)}</div><b>${p.name}</b><div class="price">${p.price} ر.س</div><div class="stock">كود: ${p.barcode} | متبقي: ${p.stock}</div>${currentRole==='manager'?`<span class="edit" onclick="event.stopPropagation();editProduct(${i})">✏️</span><span class="del" onclick="event.stopPropagation();deleteProduct(${i})">x</span>`:''}</div>`}).join('');document.getElementById('retProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');}
+function editProduct(i){if(currentRole!=='manager')return;let p=products[i];let n=prompt('اسم الصنف:',p.name);if(n===null)return;let pr=prompt('السعر:',p.price);if(pr===null)return;let st=prompt('الكمية:',p.stock);if(st===null)return;let bc=prompt('الباركود:',p.barcode);if(bc===null)return;p.name=n||p.name;p.price=Number(pr)||p.price;p.stock=Number(st);p.barcode=bc||p.barcode;p.emoji=getEmoji(p.name);p.cat=getCat(p.name);save();renderProducts();}
 function deleteProduct(i){if(currentRole!=='manager')return;if(confirm('تحذف '+products[i].name+'؟')){products.splice(i,1);save();renderProducts();}}
-function addNewProduct(){if(currentRole!=='manager')return;let n=document.getElementById('newName').value.trim();let pr=Number(document.getElementById('newPrice').value);let st=Number(document.getElementById('newStock').value||50);let bc=document.getElementById('newBarcode').value.trim()||('10'+Math.floor(Math.random()*100));let cat=document.getElementById('newCat').value;if(!n||!pr)return alert('اكتب الاسم والسعر');let em=cat==='drink'?'🥤':cat==='bakery'?'🥐':'🥪';products.push({name:n,price:pr,stock:st,barcode:bc,cat:cat,emoji:em});save();renderProducts();}
+function addNewProduct(){if(currentRole!=='manager')return;let n=document.getElementById('newName').value.trim();let pr=Number(document.getElementById('newPrice').value);let st=Number(document.getElementById('newStock').value||50);let bc=document.getElementById('newBarcode').value.trim()||('10'+Math.floor(Math.random()*100));let cat=document.getElementById('newCat').value;if(!n||!pr)return alert('اكتب الاسم والسعر');products.push({name:n,price:pr,stock:st,barcode:bc,cat:cat,emoji:getEmoji(n)});save();renderProducts();}
 const barcodeInput=document.getElementById('barcode');barcodeInput.addEventListener('input',function(){let v=this.value.trim();if(!v)return;let f=products.find(p=>p.barcode===v||p.name===v);if(f){addItem(f.name,f.price,products.indexOf(f));document.getElementById('barcodeMsg').innerText='✅ تم إضافة: '+f.name;this.value='';}});
 function addItem(name,price,idx){if(products[idx].stock<=0)return alert('خلص!');if(cart[name])cart[name].qty++;else cart[name]={price:price,qty:1,idx:idx};show();document.getElementById('barcode').focus();}
 function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];show();}
