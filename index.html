@@ -126,16 +126,19 @@ function getEmoji(name){
   name=name||'';
   if(name.includes('حليب')||name.includes('لبن')||name.includes('زبادي')) return '🥛';
   if(name.includes('رز')||name.includes('أرز')) return '🍚';
-  if(name.includes('زيت')) return '🛢️';
-  if(name.includes('سكر')) return '🍬';
+  if(name.includes('زيت')) return '🫒';
+  if(name.includes('سكر')) return '🧂';
   if(name.includes('بيض')) return '🥚';
   if(name.includes('جبن')||name.includes('جبنة')) return '🧀';
-  if(name.includes('مياه')||name.includes('ماء')) return '💧';
-  if(name.includes('بيبسي')||name.includes('كولا')||name.includes('عصير')) return '🥤';
-  if(name.includes('صابون')||name.includes('منظف')||name.includes('غسيل')||name.includes('شامبو')) return '🧴';
-  if(name.includes('خبز')||name.includes('توست')) return '🍞';
-  if(name.includes('شاي')) return '🍵';
-  if(name.includes('دقيق')||name.includes('طحين')) return '🌾';
+  if(name.includes('مياه')||name.includes('ماء')) return '🫗';
+  if(name.includes('بيبسي')||name.includes('كولا')) return '🥫';
+  if(name.includes('عصير')) return '🧃';
+  if(name.includes('صابون')) return '🧼';
+  if(name.includes('منظف')||name.includes('غسيل')||name.includes('شامبو')) return '🧴';
+  if(name.includes('خبز')) return '🫓';
+  if(name.includes('توست')) return '🍞';
+  if(name.includes('شاي')) return '🫖';
+  if(name.includes('دقيق')||name.includes('طحين')) return '🥣';
   return '🛒';
 }
 function getCat(name){
@@ -148,16 +151,16 @@ function getCat(name){
 let defaultProducts=[
  {name:'حليب المراعي 1 لتر', price:7, stock:80, barcode:'2001', cat:'dairy', emoji:'🥛'},
  {name:'رز أبو كاس 5 كيلو', price:45, stock:30, barcode:'2002', cat:'food', emoji:'🍚'},
- {name:'زيت دوار الشمس 1.8 لتر', price:20, stock:40, barcode:'2003', cat:'food', emoji:'🛢️'},
- {name:'سكر 5 كيلو', price:18, stock:50, barcode:'2004', cat:'food', emoji:'🍬'},
+ {name:'زيت دوار الشمس 1.8 لتر', price:20, stock:40, barcode:'2003', cat:'food', emoji:'🫒'},
+ {name:'سكر 5 كيلو', price:18, stock:50, barcode:'2004', cat:'food', emoji:'🧂'},
  {name:'بيض 30 حبة', price:22, stock:25, barcode:'2005', cat:'dairy', emoji:'🥚'},
  {name:'جبن كيري 8 قطع', price:15, stock:35, barcode:'2006', cat:'dairy', emoji:'🧀'},
- {name:'مياه معدنية 330 مل', price:2, stock:100, barcode:'2007', cat:'drink', emoji:'💧'},
- {name:'بيبسي 330 مل', price:3, stock:60, barcode:'2008', cat:'drink', emoji:'🥤'},
- {name:'صابون غسيل برسيل', price:25, stock:20, barcode:'2009', cat:'clean', emoji:'🧴'},
- {name:'خبز توست', price:6, stock:40, barcode:'2010', cat:'food', emoji:'🍞'},
- {name:'شاي ربيع 100 كيس', price:25, stock:30, barcode:'2011', cat:'food', emoji:'🍵'},
- {name:'دقيق 5 كيلو', price:12, stock:30, barcode:'2012', cat:'food', emoji:'🌾'}
+ {name:'مياه معدنية 330 مل', price:2, stock:100, barcode:'2007', cat:'drink', emoji:'🫗'},
+ {name:'بيبسي 330 مل', price:3, stock:60, barcode:'2008', cat:'drink', emoji:'🥫'},
+ {name:'صابون غسيل برسيل', price:25, stock:20, barcode:'2009', cat:'clean', emoji:'🧼'},
+ {name:'خبز توست', price:6, stock:40, barcode:'2010', cat:'food', emoji:'🫓'},
+ {name:'شاي ربيع 100 كيس', price:25, stock:30, barcode:'2011', cat:'food', emoji:'🫖'},
+ {name:'دقيق 5 كيلو', price:12, stock:30, barcode:'2012', cat:'food', emoji:'🥣'}
 ];
 let products = JSON.parse(localStorage.getItem('myProductsV10')) || defaultProducts;
 products = products.map(p=>{ p.emoji=getEmoji(p.name); p.cat=p.cat||getCat(p.name); return p; });
