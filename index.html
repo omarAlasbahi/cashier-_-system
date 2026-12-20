@@ -40,10 +40,14 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 .edit{position:absolute;top:6px;right:6px;background:#f59e0b;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
 .zbox{background:#fef3c7;border:2px dashed #f59e0b;padding:12px;border-radius:12px;margin-top:10px}
 .locked{background:#fee2e2;color:#991b1b;padding:12px;border-radius:10px;text-align:center;margin-top:10px}
-.footer{background:#0b3d2e;color:#fff;text-align:center;padding:16px 12px;margin-top:18px;border-radius:16px 16px 0 0}
-.footer b{color:#4ade80;font-size:17px}
-.footer p{margin:5px 0;font-size:13px;color:#d1fae5}
-.footer .custom{margin-top:8px;background:#16a34a;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:bold;font-size:14px}
+.footer{background:#0b3d2e;color:#fff;text-align:center;padding:18px 10px;margin-top:18px;border-radius:16px 16px 0 0;overflow:hidden}
+.footer b{color:#4ade80;font-size:17px;display:block}
+.footer .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;font-size:13px}
+.footer .links a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:20px;white-space:nowrap;direction:ltr;unicode-bidi:embed}
+.footer .links a:hover{background:#16a34a}
+.footer .links a.wa{background:#25D366;color:#fff;font-weight:bold}
+.footer .links a.phone{background:#fff;color:#0b3d2e;font-weight:bold}
+.footer .custom{margin-top:8px;background:#16a34a;display:inline-block;padding:7px 18px;border-radius:20px;font-weight:bold;font-size:14px}
 #payModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center}
 #payModal .card{background:#fff;padding:25px 20px;border-radius:20px;text-align:center;max-width:320px;width:90%}
 .spin{font-size:50px;animation:spin 1s infinite}
@@ -56,8 +60,8 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 <body>
 <div id="loginScreen" class="login">
 <h2>☕ كاشير الدمام سوبر</h2>
-<input id="userName" placeholder="اكتب اسمك الحقيقي - مثال: عمر">
-<input id="pass" type="password" placeholder="كلمة المرور">
+<input id="userName" placeholder="اكتب اسمك الحقيقي - مثال: عمر" autocomplete="off" onkeydown="if(event.key==='Enter'){document.getElementById('pass').focus();}">
+<input id="pass" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter'){login();}">
 <button class="btn" onclick="login()">دخول 🚀</button>
 <div style="background:#f8fafc;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;text-align:right">
 <b>للتجربة - اكتب أي اسم:</b><br>👨‍💼 مدير: اكتب اسمك + <b>1234</b><br>🧑‍💻 كاشير: اكتب اسمك + <b>1111</b><br>مثال: <b>عمر</b> + 1234 = مدير عمر<br>مثال: <b>أحمد</b> + 1111 = كاشير أحمد
@@ -92,10 +96,13 @@ input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px 
 <div id="tab-close" style="display:none;margin:12px"><div id="zArea"><div class="zbox" id="zReport"></div><button class="btn" style="background:#dc2626;margin-top:10px" onclick="closeShift()">إغلاق الوردية 🔒</button><button class="btn" style="background:#0b3d2e;margin-top:8px" onclick="printZ()">🖨️ طباعة تقرير Z</button></div><div id="zLocked" class="locked" style="display:none">🔒 للمدير فقط</div></div>
 <div id="report" style="margin:12px;background:#fff;padding:12px;border-radius:12px"></div>
 
-<!-- التذييل الجديد تحت النموذج الحقيقي -->
 <div class="footer">
 <b>تصميم المبرمج عمر محمد الأصبحي</b>
-<p>📞 +967 778 832 532 &nbsp; | &nbsp; ✉️ omar.mohmmed.f@gmail.com &nbsp; | &nbsp; in Omar Alasbahi</p>
+<div class="links">
+<a class="phone" href="tel:+967778832532" dir="ltr">📞 +967 778 832 532</a>
+<a class="wa" href="https://wa.me/967778832532" target="_blank" dir="ltr">💬 واتساب</a>
+<a href="mailto:omar.mohmmed.f@gmail.com" dir="ltr">✉️ omar.mohmmed.f@gmail.com</a>
+</div>
 <div class="custom">نموذج قابل للتعديل حسب طلب العميل</div>
 </div>
 
